@@ -1,6 +1,6 @@
 import Image from "next/image";
 import ServicesTabs from "../../components/ServicesTabs";
-import ProjectsGallery from "../../components/ProjectsGallery";
+import ProjectsGallery from '../../components/ProjectsGallery';
 import CorporateEvents from "../../components/CorporateEvents";
 
 
