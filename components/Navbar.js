@@ -5,11 +5,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 
-const links = [
-  { href: "/hakkimizda", label: "Hakkımızda" },
-  { href: "/iletisim", label: "İletişim" },
-];
-
 const serviceLinks = [
   { href: "/podyum-kiralama", label: "Podyum Kiralama" },
   { href: "/led-ekran-kiralama", label: "LED Ekran Kiralama" },
@@ -53,21 +48,19 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Masaüstü menü */}
+          {/* Masaüstü Menü */}
           <nav className="hidden md:flex items-center gap-6">
-            {links.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className={[
-                  "text-sm font-medium transition",
-                  active(href) ? "text-[#815be0]" : "text-neutral-800",
-                  "hover:text-[#815be0]",
-                ].join(" ")}
-              >
-                {label}
-              </Link>
-            ))}
+            {/* Hakkımızda */}
+            <Link
+              href="/hakkimizda"
+              className={[
+                "text-sm font-medium transition",
+                active("/hakkimizda") ? "text-[#815be0]" : "text-neutral-800",
+                "hover:text-[#815be0]",
+              ].join(" ")}
+            >
+              Hakkımızda
+            </Link>
 
             {/* Hizmetler Dropdown */}
             <div
@@ -104,6 +97,18 @@ export default function Navbar() {
               )}
             </div>
 
+            {/* İletişim */}
+            <Link
+              href="/iletisim"
+              className={[
+                "text-sm font-medium transition",
+                active("/iletisim") ? "text-[#815be0]" : "text-neutral-800",
+                "hover:text-[#815be0]",
+              ].join(" ")}
+            >
+              İletişim
+            </Link>
+
             {/* WhatsApp CTA */}
             <a
               href="https://wa.me/905453048671"
@@ -133,20 +138,18 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="md:hidden bg-white border-t border-neutral-200">
           <div className="container mx-auto px-4 py-3 space-y-2">
-            {links.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className={[
-                  "block py-2 border-b",
-                  active(href) ? "text-[#815be0] font-semibold" : "text-neutral-800",
-                ].join(" ")}
-              >
-                {label}
-              </Link>
-            ))}
+            {/* Hakkımızda */}
+            <Link
+              href="/hakkimizda"
+              className={[
+                "block py-2 border-b",
+                active("/hakkimizda") ? "text-[#815be0] font-semibold" : "text-neutral-800",
+              ].join(" ")}
+            >
+              Hakkımızda
+            </Link>
 
-            {/* Mobil Hizmetler */}
+            {/* Hizmetler + Alt Menü */}
             <div>
               <span className="block py-2 font-semibold text-neutral-800">Hizmetler</span>
               <ul className="pl-4 space-y-1">
@@ -163,6 +166,18 @@ export default function Navbar() {
               </ul>
             </div>
 
+            {/* İletişim */}
+            <Link
+              href="/iletisim"
+              className={[
+                "block py-2 border-b",
+                active("/iletisim") ? "text-[#815be0] font-semibold" : "text-neutral-800",
+              ].join(" ")}
+            >
+              İletişim
+            </Link>
+
+            {/* WhatsApp CTA */}
             <a
               href="https://wa.me/905453048671"
               target="_blank"
