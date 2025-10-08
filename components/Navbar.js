@@ -8,14 +8,24 @@ import { useEffect, useState } from "react";
 
 const links = [
   { href: "/hakkimizda", label: "Hakkımızda" },
-  { href: "/hizmetler", label: "Hizmetler" },
-  { href: "/iletisim", label: "İletişim" },  
+  {
+    href: "/hizmetler",
+    label: "Hizmetler",
+    subLinks: [
+      { href: "/podyum-kiralama", label: "Podyum Kiralama" },
+      { href: "/led-ekran-kiralama", label: "LED Ekran Kiralama" },
+      { href: "/cadir-kiralama", label: "Çadır Kiralama" },
+      { href: "/masa-sandalye-kiralama", label: "Masa Sandalye Kiralama" },
+    ],
+  },
+  { href: "/iletisim", label: "İletişim" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hoveredMenu, setHoveredMenu] = useState(null); // dropdown için
 
   // ESC ile menüyü kapat
   useEffect(() => {
@@ -67,26 +77,44 @@ export default function Navbar() {
 
           {/* Masaüstü menü */}
           <nav className="hidden md:flex items-center gap-6" aria-label="Ana menü">
-            {links.map(({ href, label }) => (
-              <Link
+            {links.map(({ href, label, subLinks }) => (
+              <div
                 key={href}
-                href={href}
-                className={[
-                  "relative text-sm font-medium transition",
-                  "hover:text-[#815be0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#815be0]/30 rounded",
-                  active(href) ? "text-[#815be0]" : "text-neutral-800",
-                ].join(" ")}
+                className="relative group"
+                onMouseEnter={() => setHoveredMenu(href)}
+                onMouseLeave={() => setHoveredMenu(null)}
               >
-                {label}
-                {/* aktif alt çizgi */}
-                <span
+                <Link
+                  href={href}
                   className={[
-                    "absolute -bottom-1 left-0 h-0.5 rounded",
-                    "transition-all",
-                    active(href) ? "w-full bg-[#815be0]" : "w-0 bg-transparent",
+                    "relative text-sm font-medium transition",
+                    "hover:text-[#815be0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#815be0]/30 rounded",
+                    active(href) ? "text-[#815be0]" : "text-neutral-800",
                   ].join(" ")}
-                />
-              </Link>
+                >
+                  {label}
+                </Link>
+
+                {subLinks && (
+                  <div
+                    className={[
+                      "absolute left-0 mt-2 w-48 bg-white shadow-lg border border-neutral-200 rounded-lg py-2",
+                      "transition-all origin-top",
+                      hoveredMenu === href ? "scale-100 opacity-100" : "scale-95 opacity-0 pointer-events-none",
+                    ].join(" ")}
+                  >
+                    {subLinks.map((sub) => (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        className="block px-4 py-2 text-sm hover:bg-neutral-100 hover:text-[#815be0]"
+                      >
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
 
             {/* Sağdaki CTA: WhatsApp Teklif */}
@@ -123,30 +151,44 @@ export default function Navbar() {
         id="mobile-menu"
         className={[
           "md:hidden overflow-hidden transition-[max-height] duration-300",
-          open ? "max-h-64" : "max-h-0",
+          open ? "max-h-96" : "max-h-0",
           "bg-white border-t border-neutral-200",
         ].join(" ")}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-2">
           <div className="grid">
-            {links.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className={[
-                  "py-3 text-base border-b last:border-b-0",
-                  active(href) ? "text-[#815be0] font-semibold" : "text-neutral-800",
-                ].join(" ")}
-              >
-                {label}
-              </Link>
+            {links.map(({ href, label, subLinks }) => (
+              <div key={href}>
+                <Link
+                  href={href}
+                  className={[
+                    "py-3 block text-base border-b last:border-b-0",
+                    active(href) ? "text-[#815be0] font-semibold" : "text-neutral-800",
+                  ].join(" ")}
+                >
+                  {label}
+                </Link>
+                {subLinks && (
+                  <div className="pl-4 border-l border-neutral-200">
+                    {subLinks.map((sub) => (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        className="block py-2 text-sm text-neutral-700 hover:text-[#815be0]"
+                      >
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
 
             <a
               href="https://wa.me/905453048671"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center justify-center rounded-lg bg-[#22c55e] px-3 py-2 text-white text-sm font-semibold hover:opacity-90"
+              className="mt-3 inline-flex items-center justify-center rounded-lg bg-[#22c55e] px-3 py-2 text-white text-sm font-semibold hover:opacity-90"
             >
               WhatsApp Teklif
             </a>
