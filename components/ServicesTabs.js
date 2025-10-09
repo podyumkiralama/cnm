@@ -11,6 +11,11 @@ export default function ServicesTabs() {
 
   return (
     <section className="container py-10 md:py-14">
+      {/* H2 Başlık */}
+      <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
+        Hizmetlerimiz
+      </h2>
+
       {/* Sekmeler */}
       <div
         role="tablist"
@@ -63,7 +68,6 @@ export default function ServicesTabs() {
               <div>
                 <h3 className="text-xl md:text-2xl font-bold">{s.title}</h3>
                 <p className="mt-2 text-neutral/80">{s.desc}</p>
-
                 <p className="mt-3 text-sm text-neutral/60">{s.excerpt}</p>
 
                 <div className="mt-5 flex gap-3">
