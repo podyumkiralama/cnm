@@ -72,7 +72,7 @@ export default function ServicesTabs() {
 
                 <div className="mt-5 flex gap-3">
                   <Link
-                    href={`/services/${s.slug}`}
+                    href={`/${s.slug}`}  // ✅ DÜZELTİLDİ
                     className="rounded-lg bg-primary px-4 py-2 font-semibold text-white hover:opacity-95"
                   >
                     Detaylı İncele
