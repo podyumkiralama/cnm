@@ -14,6 +14,9 @@ export const metadata = {
   description:
     "Sahne, podyum, LED ekran, ses-ışık ve kurulum hizmetleri. Türkiye geneli.",
   manifest: "/site.webmanifest",
+  alternates: {
+    canonical: "https://sahneva.com",
+  },
   openGraph: {
     title: "Sahneva – Etkinlik Prodüksiyon & Organizasyon",
     description:
@@ -24,7 +27,14 @@ export const metadata = {
     type: "website",
   },
   robots: { index: true, follow: true },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sahneva – Etkinlik Prodüksiyon & Organizasyon",
+    description:
+      "Sahne, podyum, LED ekran, ses-ışık ve kurulum hizmetleri. Türkiye geneli.",
+    images: ["/img/og.jpg"],
+    creator: "@sahneva",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -44,14 +54,36 @@ export default function RootLayout({ children }) {
               "@type": "Organization",
               name: "Sahneva",
               url: "https://sahneva.com",
-              logo: "/img/logo.png",
+              logo: "https://sahneva.com/img/logo.png",
               contactPoint: [{
                 "@type": "ContactPoint",
                 telephone: "+90 545 304 8671",
                 contactType: "customer service",
                 areaServed: "TR",
-                availableLanguage: ["Turkish"]
-              }]
+                availableLanguage: ["Turkish"],
+              }],
+            }),
+          }}
+        />
+
+        {/* LocalBusiness JSON-LD */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              name: "Sahneva",
+              image: "https://sahneva.com/img/logo.png",
+              url: "https://sahneva.com",
+              telephone: "+90 545 304 8671",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "İstanbul",
+                addressCountry: "TR",
+              },
+              priceRange: "$$",
+              openingHours: "Mo-Fr 09:00-19:00",
             }),
           }}
         />
