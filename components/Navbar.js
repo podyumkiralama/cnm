@@ -1,9 +1,10 @@
+// components/Navbar.js
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const serviceLinks = [
   { href: "/podyum-kiralama", label: "Podyum Kiralama" },
@@ -17,12 +18,54 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
+  // Scroll gölge/arka plan
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // ESC ile kapatma (mobil + desktop dropdown)
+  useEffect(() => {
+    const onEsc = (e) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        setServicesOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onEsc);
+    return () => window.removeEventListener("keydown", onEsc);
+  }, []);
+
+  // Rota değişince mobil menüyü kapat
+  useEffect(() => {
+    setMobileOpen(false);
+    setServicesOpen(false);
+  }, [pathname]);
+
+  // Body scroll kilidi (mobil menü açıkken)
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
+
+  // Desktop: dropdown dışına tıklayınca kapat
+  useEffect(() => {
+    function onClickOutside(e) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setServicesOpen(false);
+      }
+    }
+    if (servicesOpen) document.addEventListener("mousedown", onClickOutside);
+    return () => document.removeEventListener("mousedown", onClickOutside);
+  }, [servicesOpen]);
 
   const active = (href) =>
     pathname === href || (href !== "/" && pathname?.startsWith(href));
@@ -30,14 +73,16 @@ export default function Navbar() {
   return (
     <header
       className={[
-        "fixed top-0 inset-x-0 z-50 transition-colors",
-        scrolled ? "bg-white/90 backdrop-blur border-b shadow-sm" : "bg-white",
+        "fixed top-0 inset-x-0 z-50 transition-colors border-b",
+        scrolled || mobileOpen
+          ? "bg-white/90 backdrop-blur border-neutral-200 shadow-sm"
+          : "bg-white border-transparent",
       ].join(" ")}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2" aria-label="Sahneva Anasayfa">
             <Image
               src="/img/logo.png"
               alt="Sahneva"
@@ -50,7 +95,6 @@ export default function Navbar() {
 
           {/* Masaüstü Menü */}
           <nav className="hidden md:flex items-center gap-6">
-            {/* Hakkımızda */}
             <Link
               href="/hakkimizda"
               className={[
@@ -65,19 +109,23 @@ export default function Navbar() {
             {/* Hizmetler Dropdown */}
             <div
               className="relative"
+              ref={dropdownRef}
               onMouseEnter={() => setServicesOpen(true)}
               onMouseLeave={() => setServicesOpen(false)}
             >
-              <Link
-                href="/hizmetler"
+              <button
+                type="button"
                 className={[
-                  "text-sm font-medium px-1 py-2 transition rounded",
+                  "text-sm font-medium px-1 py-2 transition rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#815be0]/30",
                   active("/hizmetler") ? "text-[#815be0]" : "text-neutral-800",
                   "hover:text-[#815be0]",
                 ].join(" ")}
+                aria-haspopup="true"
+                aria-expanded={servicesOpen}
+                onClick={() => setServicesOpen((s) => !s)}
               >
                 Hizmetler
-              </Link>
+              </button>
 
               {servicesOpen && (
                 <div className="absolute left-0 mt-2 w-56 bg-white border border-neutral-200 rounded-lg shadow-lg z-50">
@@ -87,6 +135,7 @@ export default function Navbar() {
                         <Link
                           href={href}
                           className="block px-4 py-2 text-sm text-neutral-800 hover:bg-[#f3f0ff] hover:text-[#815be0]"
+                          onClick={() => setServicesOpen(false)}
                         >
                           {label}
                         </Link>
@@ -97,7 +146,6 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* İletişim */}
             <Link
               href="/iletisim"
               className={[
@@ -109,7 +157,6 @@ export default function Navbar() {
               İletişim
             </Link>
 
-            {/* WhatsApp CTA */}
             <a
               href="https://wa.me/905453048671"
               target="_blank"
@@ -120,10 +167,13 @@ export default function Navbar() {
             </a>
           </nav>
 
-          {/* Hamburger Menü */}
+          {/* Hamburger (mobil) */}
           <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden inline-flex items-center justify-center p-2 rounded focus:outline-none"
+            onClick={() => setMobileOpen((s) => !s)}
+            className="md:hidden inline-flex items-center justify-center p-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#815be0]/40"
+            aria-label="Menüyü aç/kapat"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             <div className="space-y-1.5">
               <span className={`block h-0.5 w-6 rounded ${mobileOpen ? "bg-[#815be0]" : "bg-neutral-800"}`} />
@@ -134,61 +184,84 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobil Menü */}
+      {/* --- OVERLAY (mobil) --- */}
       {mobileOpen && (
-        <div className="md:hidden bg-white border-t border-neutral-200">
-          <div className="container mx-auto px-4 py-3 space-y-2">
-            {/* Hakkımızda */}
-            <Link
-              href="/hakkimizda"
-              className={[
-                "block py-2 border-b",
-                active("/hakkimizda") ? "text-[#815be0] font-semibold" : "text-neutral-800",
-              ].join(" ")}
-            >
-              Hakkımızda
-            </Link>
-
-            {/* Hizmetler + Alt Menü */}
-            <div>
-              <span className="block py-2 font-semibold text-neutral-800">Hizmetler</span>
-              <ul className="pl-4 space-y-1">
-                {serviceLinks.map(({ href, label }) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className="block py-1 text-sm text-neutral-700 hover:text-[#815be0]"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* İletişim */}
-            <Link
-              href="/iletisim"
-              className={[
-                "block py-2 border-b",
-                active("/iletisim") ? "text-[#815be0] font-semibold" : "text-neutral-800",
-              ].join(" ")}
-            >
-              İletişim
-            </Link>
-
-            {/* WhatsApp CTA */}
-            <a
-              href="https://wa.me/905453048671"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block mt-3 text-center rounded-lg bg-[#22c55e] px-3 py-2 text-white text-sm font-semibold hover:opacity-90"
-            >
-              WhatsApp Teklif
-            </a>
-          </div>
-        </div>
+        <button
+          type="button"
+          aria-label="Menüyü kapat"
+          onClick={() => setMobileOpen(false)}
+          className="md:hidden fixed inset-0 z-40 bg-black/40"
+        />
       )}
+
+      {/* Mobil Menü (fixed + kaydırılabilir) */}
+      <div
+        id="mobile-menu"
+        className={[
+          "md:hidden fixed z-50 left-0 right-0 top-16",
+          "transition-[max-height] duration-300 overflow-hidden",
+          mobileOpen ? "max-h-[70vh]" : "max-h-0",
+          "bg-white border-t border-neutral-200 rounded-b-2xl shadow-lg",
+        ].join(" ")}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobil menü"
+      >
+        <div className="px-4 sm:px-6 lg:px-8 py-3 max-h-[70vh] overflow-y-auto">
+          {/* Hakkımızda */}
+          <Link
+            href="/hakkimizda"
+            onClick={() => setMobileOpen(false)}
+            className={[
+              "block py-3 border-b",
+              active("/hakkimizda") ? "text-[#815be0] font-semibold" : "text-neutral-800",
+            ].join(" ")}
+          >
+            Hakkımızda
+          </Link>
+
+          {/* Hizmetler + Alt Menü */}
+          <div className="py-2">
+            <span className="block pb-2 font-semibold text-neutral-800 border-b">Hizmetler</span>
+            <ul className="pl-1 pt-2 space-y-1">
+              {serviceLinks.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    onClick={() => setMobileOpen(false)}
+                    className="block py-2 text-sm text-neutral-800 hover:text-[#815be0]"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* İletişim */}
+          <Link
+            href="/iletisim"
+            onClick={() => setMobileOpen(false)}
+            className={[
+              "block py-3 border-t",
+              active("/iletisim") ? "text-[#815be0] font-semibold" : "text-neutral-800",
+            ].join(" ")}
+          >
+            İletişim
+          </Link>
+
+          {/* WhatsApp CTA */}
+          <a
+            href="https://wa.me/905453048671"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 block text-center rounded-lg bg-[#22c55e] px-3 py-2 text-white text-sm font-semibold hover:opacity-90"
+            onClick={() => setMobileOpen(false)}
+          >
+            WhatsApp Teklif
+          </a>
+        </div>
+      </div>
     </header>
   );
 }
