@@ -155,10 +155,22 @@ export default function HomePage() {
         </h2>
 
         <div className="space-y-4 max-w-3xl mx-auto">
-          <details className="group border rounded-lg p-4">
+          {/* 1 */}
+          <details className="group border rounded-lg p-4 [&>summary::-webkit-details-marker]:hidden">
             <summary className="flex justify-between items-center cursor-pointer">
               <span className="font-semibold">Podyum kurulumu ne kadar sürer?</span>
-              <span className="group-open:rotate-90 transition">➤</span>
+              <svg
+                className="ml-2 h-5 w-5 shrink-0 text-neutral-800 transition-transform group-open:rotate-90"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 5l8 7-8 7" />
+              </svg>
             </summary>
             <p className="mt-2 text-neutral-600">
               Podyum kurulumu, ölçülere ve zemin koşullarına göre değişmekle birlikte
@@ -167,10 +179,22 @@ export default function HomePage() {
             </p>
           </details>
 
-          <details className="group border rounded-lg p-4">
+          {/* 2 */}
+          <details className="group border rounded-lg p-4 [&>summary::-webkit-details-marker]:hidden">
             <summary className="flex justify-between items-center cursor-pointer">
               <span className="font-semibold">LED ekranlar dış mekanda kullanılabilir mi?</span>
-              <span className="group-open:rotate-90 transition">➤</span>
+              <svg
+                className="ml-2 h-5 w-5 shrink-0 text-neutral-800 transition-transform group-open:rotate-90"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 5l8 7-8 7" />
+              </svg>
             </summary>
             <p className="mt-2 text-neutral-600">
               Evet, IP65 korumalı LED ekranlarımız yağmur ve güneş ışığına karşı dayanıklıdır. 
@@ -178,10 +202,22 @@ export default function HomePage() {
             </p>
           </details>
 
-          <details className="group border rounded-lg p-4">
+          {/* 3 */}
+          <details className="group border rounded-lg p-4 [&>summary::-webkit-details-marker]:hidden">
             <summary className="flex justify-between items-center cursor-pointer">
               <span className="font-semibold">Ses ve ışık sistemlerinde teknik ekip sağlıyor musunuz?</span>
-              <span className="group-open:rotate-90 transition">➤</span>
+              <svg
+                className="ml-2 h-5 w-5 shrink-0 text-neutral-800 transition-transform group-open:rotate-90"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 5l8 7-8 7" />
+              </svg>
             </summary>
             <p className="mt-2 text-neutral-600">
               Evet, profesyonel ses ve ışık sistemleri kiralama hizmetimizde her zaman teknik ekip
@@ -189,10 +225,22 @@ export default function HomePage() {
             </p>
           </details>
 
-          <details className="group border rounded-lg p-4">
+          {/* 4 */}
+          <details className="group border rounded-lg p-4 [&>summary::-webkit-details-marker]:hidden">
             <summary className="flex justify-between items-center cursor-pointer">
               <span className="font-semibold">Çadır kiralamada kurulum ve söküm hizmeti dahil mi?</span>
-              <span className="group-open:rotate-90 transition">➤</span>
+              <svg
+                className="ml-2 h-5 w-5 shrink-0 text-neutral-800 transition-transform group-open:rotate-90"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 5l8 7-8 7" />
+              </svg>
             </summary>
             <p className="mt-2 text-neutral-600">
               Evet, çadır kiralama hizmetimizde kurulum ve söküm hizmeti fiyata dahildir. 
