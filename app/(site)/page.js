@@ -68,7 +68,7 @@ export default function HomePage() {
           <div className="mt-10 text-center">
             <div className="text-5xl mb-3">🎧</div>
             <h2 className="text-white text-2xl md:text-3xl font-semibold mb-2">
-              Organizasyonunuz için Ücretsiz Danışmanlık
+               için Ücretsiz Danışmanlık
             </h2>
             <p className="text-white/90 max-w-3xl mx-auto">
               Etkinliğiniz için en doğru sahne, podyum, ses-ışık ve ekran çözümlerini
@@ -97,6 +97,6 @@ export default function HomePage() {
             ["🎤", "Güncel ve Güçlü Ekipmanlar", "LED ekran, ses-ışık sistemleri, çadır ve podyum çözümlerinde en yeni teknolojiler."],
             ["👷", "Deneyimli Teknik Ekip", "Güvenli, planlı ve sorunsuz kurulum için profesyonel ekibimiz her zaman yanınızda."],
             ["💰", "Uygun Fiyat Garantisi", "Türkiye genelinde en rekabetçi fiyatlarla kaliteli hizmet sunuyoruz."],
-            ["🚚", "Türkiye Geneli Hizmet", "İstanbul’dan Adana’ya, Türkiye’nin her yerinde etkinlik kurulumu yapıyoruz."],
+            ["🚚", "Türkiye Geneli Hizmet", "İstanbul ve Türkiye’nin her yerinde etkinlik kurulumu yapıyoruz."],
           ].map(([icon, title, desc], i) => (
             <div key={i} className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
