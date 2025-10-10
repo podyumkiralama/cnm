@@ -21,69 +21,34 @@ const nextConfig = {
       "style-src 'self' 'unsafe-inline' blob:",
       "style-src-elem 'self' 'unsafe-inline' blob:",
       "style-src-attr 'unsafe-inline'",
+      // ✅ Trusted Types ekle (DOM XSS koruması)
+      "require-trusted-types-for 'script'",
+      "trusted-types default"
     ].join('; ');
 
     return [
       {
         source: '/:path*',
         headers: [
-          // ✅ HTTPS yönlendirmesi (HSTS)
+          // HTTPS zorunluluğu
           {
             key: 'Strict-Transport-Security',
             value: 'max-age=31536000; includeSubDomains; preload',
           },
-
-          // ✅ CSP
+          // CSP
           {
             key: 'Content-Security-Policy',
             value: csp,
           },
-
-          // ✅ Clickjacking koruması
-          {
-            key: 'X-Frame-Options',
-            value: 'SAMEORIGIN',
-          },
-
-          // ✅ MIME tip koruması
-          {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff',
-          },
-
-          // ✅ COOP ve CORP
-          {
-            key: 'Cross-Origin-Opener-Policy',
-            value: 'same-origin',
-          },
-          {
-            key: 'Cross-Origin-Resource-Policy',
-            value: 'same-origin',
-          },
-
-          // ✅ XSS önleme ve kaynak izolasyonu
-          {
-            key: 'Cross-Origin-Embedder-Policy',
-            value: 'require-corp',
-          },
-
-          // ✅ Yönlendirme bilgisi kısıtlaması
-          {
-            key: 'Referrer-Policy',
-            value: 'strict-origin-when-cross-origin',
-          },
-
-          // ✅ Gereksiz izinleri kapat
-          {
-            key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=()',
-          },
-
-          // ✅ DNS prefetch açık
-          {
-            key: 'X-DNS-Prefetch-Control',
-            value: 'on',
-          },
+          // Güvenlik başlıkları
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+          { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
+          { key: 'Cross-Origin-Embedder-Policy', value: 'require-corp' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          { key: 'X-DNS-Prefetch-Control', value: 'on' },
         ],
       },
     ];
@@ -91,15 +56,12 @@ const nextConfig = {
 
   async redirects() {
     return [
-      // HTTPS’ye yönlendirme (Vercel tarafında çalışır)
       {
         source: '/(.*)',
         has: [{ type: 'host', value: 'sahneva.com' }],
         permanent: true,
         destination: 'https://www.sahneva.com/:1',
       },
-
-      // Sayfa yönlendirmeleri
       { source: '/services', destination: '/hizmetler', permanent: true },
       { source: '/services/podyum', destination: '/podyum-kiralama', permanent: true },
       { source: '/services/led-ekran', destination: '/led-ekran-kiralama', permanent: true },
