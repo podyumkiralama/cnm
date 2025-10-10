@@ -21,26 +21,17 @@ const nextConfig = {
       "style-src 'self' 'unsafe-inline' blob:",
       "style-src-elem 'self' 'unsafe-inline' blob:",
       "style-src-attr 'unsafe-inline'",
-      // ✅ Trusted Types ekle (DOM XSS koruması)
+      // ✅ Trusted Types (Next.js ile uyumlu versiyon)
       "require-trusted-types-for 'script'",
-      "trusted-types default"
+      "trusted-types nextjs#bundler default"
     ].join('; ');
 
     return [
       {
         source: '/:path*',
         headers: [
-          // HTTPS zorunluluğu
-          {
-            key: 'Strict-Transport-Security',
-            value: 'max-age=31536000; includeSubDomains; preload',
-          },
-          // CSP
-          {
-            key: 'Content-Security-Policy',
-            value: csp,
-          },
-          // Güvenlik başlıkları
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains; preload' },
+          { key: 'Content-Security-Policy', value: csp },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
