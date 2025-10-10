@@ -1,6 +1,4 @@
 /** @type {import('next').NextConfig} */
-const isProd = process.env.NODE_ENV === 'production';
-
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -10,23 +8,7 @@ const nextConfig = {
   },
 
   async headers() {
-    // Prod'da daha sıkı, dev'de HMR için esnek script-src
-    const scriptSrc = isProd
-      ? [
-          "'self'",
-          "blob:",
-          "https://www.googletagmanager.com",
-          "https://www.google-analytics.com",
-        ].join(' ')
-      : [
-          "'self'",
-          "'unsafe-inline'",
-          "'unsafe-eval'",
-          "blob:",
-          "https://www.googletagmanager.com",
-          "https://www.google-analytics.com",
-        ].join(' ');
-
+    // GA/Tags kullanıyorsan "script-src" içindeki domainleri koru/ekle
     const csp = [
       "default-src 'self'",
       "base-uri 'self'",
@@ -34,17 +16,15 @@ const nextConfig = {
       "frame-ancestors 'self'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      // Tailwind/inline stiller için:
       "style-src 'self' 'unsafe-inline' blob:",
       "style-src-elem 'self' 'unsafe-inline' blob:",
       "style-src-attr 'unsafe-inline'",
-      // Scriptler:
-      `script-src ${scriptSrc}`,
+      // NOT: Trusted Types satırları DEVRE DIŞI (mobilde hataya yol açıyordu)
+      // "require-trusted-types-for 'script'",
+      // "trusted-types nextjs#bundler default",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.googletagmanager.com https://www.google-analytics.com",
       "connect-src 'self' blob: https://www.google-analytics.com https://region1.google-analytics.com https://stats.g.doubleclick.net",
-      "worker-src 'self' blob:",
-      // Trusted Types → Next.js için zorunlu
-      "require-trusted-types-for 'script'",
-      "trusted-types nextjs#bundler default"
+      "worker-src 'self' blob:"
     ].join('; ');
 
     return [
@@ -56,9 +36,8 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-          // COEP bazı 3P içerikleri engelleyebilir; sorun olursa kaldır veya 'credentialless' yap
-          { key: 'Cross-Origin-Embedder-Policy', value: 'require-corp' },
           { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
+          { key: 'Cross-Origin-Embedder-Policy', value: 'require-corp' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           { key: 'X-DNS-Prefetch-Control', value: 'on' },
@@ -69,7 +48,7 @@ const nextConfig = {
 
   async redirects() {
     return [
-      // çıplak domaine geleni www'ya yönlendir (HTTP→HTTPS yönlendirmeyi Vercel zaten yapar)
+      // çıplak domain → www
       {
         source: '/(.*)',
         has: [{ type: 'host', value: 'sahneva.com' }],
