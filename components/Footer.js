@@ -14,10 +14,12 @@ export default function Footer() {
   return (
     <footer className="bg-neutral-950 text-neutral-300">
       <div className="container py-12">
-        <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-4">
+        {/* 12 kolonlu sabit grid */}
+        <div className="grid items-start grid-cols-1 gap-10 md:grid-cols-12">
           {/* Marka */}
-          <div className="md:col-span-1">
+          <div className="md:col-span-4 lg:col-span-4">
             <Link href="/" className="flex items-center gap-2" aria-label="Sahneva Anasayfa">
+              {/* Logo beyaz dosyan yoksa /img/logo.png + invert filtre kullan */}
               <Image
                 src="/img/logo-white.png"
                 alt="Sahneva logosu"
@@ -26,7 +28,11 @@ export default function Footer() {
                 className="h-10 w-auto"
                 priority
               />
+              {/* Alternatif:
+              <Image src="/img/logo.png" alt="Sahneva logosu" width={160} height={40} className="h-10 w-auto invert brightness-0" />
+              */}
             </Link>
+
             <p className="mt-4 text-sm text-neutral-400 max-w-sm">
               Sahne, podyum, LED ekran, ses–ışık ve kurulum hizmetleri. Türkiye
               genelinde hızlı teslim ve profesyonel teknik ekip.
@@ -44,7 +50,7 @@ export default function Footer() {
           </div>
 
           {/* Hizmetler */}
-          <div>
+          <div className="md:col-span-3">
             <p
               role="heading"
               aria-level={2}
@@ -66,7 +72,7 @@ export default function Footer() {
           </div>
 
           {/* Kurumsal */}
-          <div>
+          <div className="md:col-span-3">
             <p
               role="heading"
               aria-level={2}
@@ -76,30 +82,22 @@ export default function Footer() {
             </p>
             <ul className="space-y-2">
               <li>
-                <Link href="/hakkimizda" className="hover:text-white transition">
-                  Hakkımızda
-                </Link>
+                <Link href="/hakkimizda" className="hover:text-white transition">Hakkımızda</Link>
               </li>
               <li>
-                <Link href="/projeler" className="hover:text-white transition">
-                  Projeler
-                </Link>
+                <Link href="/projeler" className="hover:text-white transition">Projeler</Link>
               </li>
               <li>
-                <Link href="/sss" className="hover:text-white transition">
-                  SSS
-                </Link>
+                <Link href="/sss" className="hover:text-white transition">SSS</Link>
               </li>
               <li>
-                <Link href="/iletisim" className="hover:text-white transition">
-                  İletişim
-                </Link>
+                <Link href="/iletisim" className="hover:text-white transition">İletişim</Link>
               </li>
             </ul>
           </div>
 
           {/* İletişim */}
-          <div>
+          <div className="md:col-span-2">
             <p
               role="heading"
               aria-level={2}
@@ -110,14 +108,10 @@ export default function Footer() {
             <address className="not-italic">
               <ul className="space-y-2 text-sm">
                 <li>
-                  <a href="tel:+905453048671" className="hover:text-white">
-                    +90 545 304 86 71
-                  </a>
+                  <a href="tel:+905453048671" className="hover:text-white">+90 545 304 86 71</a>
                 </li>
                 <li>
-                  <a href="mailto:info@sahneva.com" className="hover:text-white">
-                    info@sahneva.com
-                  </a>
+                  <a href="mailto:info@sahneva.com" className="hover:text-white">info@sahneva.com</a>
                 </li>
                 <li className="text-neutral-400">
                   İstanbul / Türkiye – Türkiye geneli hizmet
@@ -127,6 +121,7 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Alt bant */}
         <div className="mt-10 border-t border-white/10 pt-6 text-sm text-neutral-400">
           © {new Date().getFullYear()} Sahneva. Tüm hakları saklıdır.
         </div>
