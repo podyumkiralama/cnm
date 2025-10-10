@@ -3,7 +3,7 @@
 import { useState, useId } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { services } from "@/lib/data";  // buradan alıyoruz
+import { services } from "@/lib/data";
 
 export default function ServicesTabs() {
   const [active, setActive] = useState(0);
@@ -34,8 +34,8 @@ export default function ServicesTabs() {
             className={[
               "whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition",
               i === active
-                ? "bg-primary text-white"
-                : "bg-white text-neutral hover:bg-neutral-100",
+                ? "bg-[#6d28d9] text-white"            // mor 700 (yüksek kontrast)
+                : "bg-white text-neutral-800 hover:bg-neutral-100",
             ].join(" ")}
           >
             {s.title}
@@ -43,7 +43,7 @@ export default function ServicesTabs() {
         ))}
       </div>
 
-      {/* Panel */}
+      {/* Paneller */}
       {services.map((s, i) => (
         <div
           key={s.slug}
@@ -58,7 +58,7 @@ export default function ServicesTabs() {
               <div className="relative h-52 w-full md:h-72 rounded-xl overflow-hidden">
                 <Image
                   src={s.img}
-                  alt={s.title}
+                  alt={`${s.title} hizmeti görseli`}
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
@@ -67,13 +67,13 @@ export default function ServicesTabs() {
 
               <div>
                 <h3 className="text-xl md:text-2xl font-bold">{s.title}</h3>
-                <p className="mt-2 text-neutral/80">{s.desc}</p>
-                <p className="mt-3 text-sm text-neutral/60">{s.excerpt}</p>
+                <p className="mt-2 text-neutral-700">{s.desc}</p>
+                <p className="mt-3 text-sm text-neutral-600">{s.excerpt}</p>
 
                 <div className="mt-5 flex gap-3">
                   <Link
-                    href={`/${s.slug}`}  // ✅ DÜZELTİLDİ
-                    className="rounded-lg bg-primary px-4 py-2 font-semibold text-white hover:opacity-95"
+                    href={`/${s.slug}`}
+                    className="rounded-lg px-4 py-2 font-semibold text-white bg-[#6d28d9] hover:bg-[#5b21b6] transition"
                   >
                     Detaylı İncele
                   </Link>
