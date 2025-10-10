@@ -1,99 +1,135 @@
-// components/Footer.jsx
+// components/Footer.js
+import Link from "next/link";
+import Image from "next/image";
+
+const serviceLinks = [
+  { href: "/podyum-kiralama", label: "Podyum Kiralama" },
+  { href: "/led-ekran-kiralama", label: "LED Ekran Kiralama" },
+  { href: "/cadir-kiralama", label: "Çadır Kiralama" },
+  { href: "/masa-sandalye-kiralama", label: "Masa & Sandalye Kiralama" },
+  { href: "/ses-isik-sistemleri", label: "Ses & Işık Sistemleri" },
+];
+
 export default function Footer() {
   return (
-    <footer className="bg-[#0f1115] bg-gradient-to-t from-[#0c0e12] to-[#12141a] text-gray-300 mt-10">
-      <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 py-10 px-6">
+    <footer className="bg-neutral-950 text-neutral-300">
+      <div className="container py-12">
+        <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-4">
+          {/* Marka */}
+          <div className="md:col-span-1">
+            <Link href="/" className="flex items-center gap-2" aria-label="Sahneva Anasayfa">
+              <Image
+                src="/img/logo-white.png"
+                alt="Sahneva logosu"
+                width={160}
+                height={40}
+                className="h-10 w-auto"
+                priority
+              />
+            </Link>
+            <p className="mt-4 text-sm text-neutral-400 max-w-sm">
+              Sahne, podyum, LED ekran, ses–ışık ve kurulum hizmetleri. Türkiye
+              genelinde hızlı teslim ve profesyonel teknik ekip.
+            </p>
 
-        {/* Sütun 1: Marka */}
-        <div>
-          <div className="flex items-center gap-2 text-white font-semibold mb-3">
-            <span>⭐</span> <span>SAHNEVA</span>
-          </div>
-          <p className="text-sm leading-6">
-            Etkinlik prodüksiyon & ekipman kiralama.
-            <br />Sahne, podyum, LED ekran, ses-ışık ve kurulum hizmetleri.
-          </p>
-
-          {/* Sosyal */}
-          <div className="flex gap-3 mt-4">
-            <a href="#" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 hover:border-white/30 hover:bg-white/5 transition">📷</a>
-            <a href="#" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 hover:border-white/30 hover:bg-white/5 transition">▶</a>
-            <a href="#" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 hover:border-white/30 hover:bg-white/5 transition">💼</a>
-          </div>
-        </div>
-
-        {/* Sütun 2: Hizmetler */}
-        <div>
-          <h4 className="text-white font-semibold mb-3 tracking-wide">Hizmetler</h4>
-          <ul className="space-y-2 text-sm">
-            <li><a href="/podyum-kiralama" className="hover:text-white transition-colors">Podyum Kiralama</a></li>
-            <li><a href="/led-ekran-kiralama" className="hover:text-white transition-colors">LED Ekran Kiralama</a></li>
-            <li><a href="/ses-isik-sistemleri" className="hover:text-white transition-colors">Ses & Işık Sistemleri</a></li>
-            <li><a href="/sahne-kurulumu" className="hover:text-white transition-colors">Sahne Kurulumu</a></li>
-            <li><a href="/cadir-kiralama" className="hover:text-white transition-colors">Çadır Kiralama</a></li>
-          </ul>
-        </div>
-
-        {/* Sütun 3: Hızlı Erişim */}
-        <div>
-          <h4 className="text-white font-semibold mb-3 tracking-wide">Hızlı Erişim</h4>
-          <ul className="space-y-2 text-sm">
-            <li><a href="/hakkimizda" className="hover:text-white transition-colors">Hakkımızda</a></li>
-            <li><a href="/hizmetler" className="hover:text-white transition-colors">Hizmetler</a></li>
-            <li><a href="/sss" className="hover:text-white transition-colors">Sık Sorulan Sorular</a></li>
-            <li><a href="/kvkk" className="hover:text-white transition-colors">KVKK / Gizlilik</a></li>
-          </ul>
-        </div>
-
-        {/* Sütun 4: İletişim */}
-        <div>
-          <h4 className="text-white font-semibold mb-3 tracking-wide">İletişim</h4>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li className="flex items-center gap-2">
-              <span className="opacity-70">📍</span> İstanbul / Türkiye
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="opacity-70">📞</span>
-              <a href="tel:+905453048671" className="hover:text-white font-semibold">
-                +90 545 304 8671
-              </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="opacity-70">✉️</span>
-              <a href="mailto:info@sahneva.com" className="hover:text-white">
-                info@sahneva.com
-              </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="opacity-70">⏰</span> Hafta içi 09:00–19:00
-            </li>
-          </ul>
-
-          {/* CTA */}
-          <div className="flex flex-wrap gap-3 mt-4">
             <a
-              href="tel:+905453048671"
-              className="inline-flex items-center gap-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 transition"
-            >
-              📞 Hemen Ara
-            </a>
-            <a
-              href="https://wa.me/905453048671"
+              href="https://wa.me/905453048671?text=Merhaba%2C+teklif+almak+istiyorum."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-green-600 hover:bg-green-700 text-white text-sm font-medium px-4 py-2 transition"
+              aria-label="WhatsApp üzerinden teklif iste"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#15803d] px-4 py-2 text-white font-semibold hover:bg-[#166534] transition"
             >
-              💬 WhatsApp Teklif
+              <span aria-hidden>💬</span> WhatsApp Teklif
             </a>
           </div>
-        </div>
-      </div>
 
-      {/* Alt bar */}
-      <div className="border-t border-white/10 text-center text-xs text-gray-400 py-4">
-        Türkiye genelinde sahne, podyum, LED ekran, ses-ışık ve kurulum hizmetleri.
-        <br className="sm:hidden" />
-        <span className="ml-2">© {new Date().getFullYear()} Sahneva — Tüm hakları saklıdır.</span>
+          {/* Hizmetler */}
+          <div>
+            <p
+              role="heading"
+              aria-level={2}
+              className="text-white font-semibold mb-3 tracking-wide text-sm uppercase"
+            >
+              Hizmetler
+            </p>
+            <nav aria-label="Footer hizmetler">
+              <ul className="space-y-2">
+                {serviceLinks.map((s) => (
+                  <li key={s.href}>
+                    <Link href={s.href} className="hover:text-white transition">
+                      {s.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+
+          {/* Kurumsal */}
+          <div>
+            <p
+              role="heading"
+              aria-level={2}
+              className="text-white font-semibold mb-3 tracking-wide text-sm uppercase"
+            >
+              Kurumsal
+            </p>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/hakkimizda" className="hover:text-white transition">
+                  Hakkımızda
+                </Link>
+              </li>
+              <li>
+                <Link href="/projeler" className="hover:text-white transition">
+                  Projeler
+                </Link>
+              </li>
+              <li>
+                <Link href="/sss" className="hover:text-white transition">
+                  SSS
+                </Link>
+              </li>
+              <li>
+                <Link href="/iletisim" className="hover:text-white transition">
+                  İletişim
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* İletişim */}
+          <div>
+            <p
+              role="heading"
+              aria-level={2}
+              className="text-white font-semibold mb-3 tracking-wide text-sm uppercase"
+            >
+              İletişim
+            </p>
+            <address className="not-italic">
+              <ul className="space-y-2 text-sm">
+                <li>
+                  <a href="tel:+905453048671" className="hover:text-white">
+                    +90 545 304 86 71
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:info@sahneva.com" className="hover:text-white">
+                    info@sahneva.com
+                  </a>
+                </li>
+                <li className="text-neutral-400">
+                  İstanbul / Türkiye – Türkiye geneli hizmet
+                </li>
+              </ul>
+            </address>
+          </div>
+        </div>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-sm text-neutral-400">
+          © {new Date().getFullYear()} Sahneva. Tüm hakları saklıdır.
+        </div>
       </div>
     </footer>
   );
