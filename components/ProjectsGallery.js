@@ -106,17 +106,18 @@ const GALLERIES = {
 };
 
 export default function ProjectsGallery() {
+  // ✅ JS dosyasında tip yazmayın
   const [isOpen, setIsOpen] = useState(false);
   const [anim, setAnim] = useState(false);
   const [title, setTitle] = useState("");
-  const [items, setItems] = useState<string[]>([]);
+  const [items, setItems] = useState([]);
   const [index, setIndex] = useState(0);
 
   // touch swipe
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
-  const open = (groupTitle: string, images: string[], startIndex = 0) => {
+  const open = (groupTitle, images, startIndex = 0) => {
     setTitle(groupTitle);
     setItems(images);
     setIndex(startIndex);
@@ -142,7 +143,8 @@ export default function ProjectsGallery() {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
+
+    const onKey = (e) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowLeft") prev();
       if (e.key === "ArrowRight") next();
@@ -154,22 +156,21 @@ export default function ProjectsGallery() {
     };
   }, [isOpen, close, prev, next]);
 
-  // touch swipe (mobil)
-  const onTouchStart = (e: React.TouchEvent) => {
+  // touch swipe handlers (mobil)
+  const onTouchStart = (e) => {
     touchStartX.current = e.changedTouches[0].clientX;
   };
-  const onTouchEnd = (e: React.TouchEvent) => {
+  const onTouchEnd = (e) => {
     touchEndX.current = e.changedTouches[0].clientX;
     const delta = touchEndX.current - touchStartX.current;
-    if (Math.abs(delta) >= 40) (delta > 0 ? prev() : next());
+    if (Math.abs(delta) < 40) return;
+    if (delta > 0) prev();
+    else next();
   };
 
   return (
-    <section
-      className="container py-14 md:py-16"
-      aria-labelledby="gallery-heading"
-    >
-      <h2 id="gallery-heading" className="text-2xl md:text-3xl font-bold text-center mb-10">
+    <section className="container py-14 md:py-16">
+      <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">
         Yaptıklarımız
       </h2>
 
@@ -229,7 +230,7 @@ export default function ProjectsGallery() {
             ✕
           </button>
 
-          {/* Önceki / Sonraki */}
+          {/* Önceki */}
           <button
             className="absolute top-1/2 left-4 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white rounded-full w-12 h-12 md:w-16 md:h-16 flex items-center justify-center text-3xl md:text-5xl shadow-lg transition"
             onClick={prev}
@@ -238,6 +239,7 @@ export default function ProjectsGallery() {
             ‹
           </button>
 
+          {/* Sonraki */}
           <button
             className="absolute top-1/2 right-4 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white rounded-full w-12 h-12 md:w-16 md:h-16 flex items-center justify-center text-3xl md:text-5xl shadow-lg transition"
             onClick={next}
@@ -265,7 +267,7 @@ export default function ProjectsGallery() {
 
           {/* Başlık / sayaç */}
           <div className="absolute bottom-4 left-0 right-0 text-center text-white/90 text-sm">
-            {`${title} — ${index + 1}/${items.length}`}
+            {title} — {index + 1}/{items.length}
           </div>
         </div>
       )}
