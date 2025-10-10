@@ -5,6 +5,7 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+
   async redirects() {
     return [
       { source: '/services', destination: '/hizmetler', permanent: true },
@@ -14,5 +15,28 @@ const nextConfig = {
       { source: '/contact', destination: '/iletisim', permanent: true },
     ];
   },
+
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains; preload" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+          {
+            key: "Content-Security-Policy",
+            value:
+              "default-src 'self'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-ancestors 'self';"
+          }
+        ],
+      },
+    ];
+  },
 };
+
 module.exports = nextConfig;
