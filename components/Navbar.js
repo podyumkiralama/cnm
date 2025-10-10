@@ -1,4 +1,3 @@
-
 // components/Navbar.js
 "use client";
 
@@ -17,8 +16,9 @@ const serviceLinks = [
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false); // desktop dropdown
+  const [mobileOpen, setMobileOpen] = useState(false);     // mobile menu
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false); // mobile accordion
   const dropdownRef = useRef(null);
 
   // Scroll gölge/arka plan
@@ -35,16 +35,18 @@ export default function Navbar() {
       if (e.key === "Escape") {
         setMobileOpen(false);
         setServicesOpen(false);
+        setMobileServicesOpen(false);
       }
     };
     window.addEventListener("keydown", onEsc);
     return () => window.removeEventListener("keydown", onEsc);
   }, []);
 
-  // Rota değişince mobil menüyü kapat
+  // Rota değişince menüleri kapat
   useEffect(() => {
     setMobileOpen(false);
     setServicesOpen(false);
+    setMobileServicesOpen(false);
   }, [pathname]);
 
   // Body scroll kilidi (mobil menü açıkken)
@@ -107,7 +109,7 @@ export default function Navbar() {
               Hakkımızda
             </Link>
 
-            {/* Hizmetler Dropdown */}
+            {/* Hizmetler Dropdown (Desktop) */}
             <div
               className="relative"
               ref={dropdownRef}
@@ -221,22 +223,46 @@ export default function Navbar() {
             Hakkımızda
           </Link>
 
-          {/* Hizmetler + Alt Menü */}
+          {/* Hizmetler (Mobil Akordeon) */}
           <div className="py-2">
-            <span className="block pb-2 font-semibold text-neutral-800 border-b">Hizmetler</span>
-            <ul className="pl-1 pt-2 space-y-1">
-              {serviceLinks.map(({ href, label }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    onClick={() => setMobileOpen(false)}
-                    className="block py-2 text-sm text-neutral-800 hover:text-[#815be0]"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <button
+              type="button"
+              onClick={() => setMobileServicesOpen((s) => !s)}
+              aria-expanded={mobileServicesOpen}
+              className="w-full flex items-center justify-between gap-3 py-3 text-base font-semibold text-neutral-900"
+            >
+              <span>Hizmetler</span>
+              <svg
+                className={`h-5 w-5 shrink-0 text-neutral-700 transition-transform ${mobileServicesOpen ? "rotate-90" : ""}`}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 5l8 7-8 7" />
+              </svg>
+            </button>
+
+            <div
+              className={`overflow-hidden transition-[max-height] duration-300 ${mobileServicesOpen ? "max-h-96" : "max-h-0"}`}
+            >
+              <ul className="mt-1 rounded-lg border border-neutral-200 bg-neutral-50">
+                {serviceLinks.map(({ href, label }) => (
+                  <li key={href} className="border-b last:border-b-0 border-neutral-200">
+                    <Link
+                      href={href}
+                      onClick={() => setMobileOpen(false)}
+                      className="block px-3 py-2 text-sm text-neutral-800 hover:bg-[#f3f0ff] hover:text-[#815be0]"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* İletişim */}
