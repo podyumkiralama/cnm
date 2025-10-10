@@ -86,15 +86,22 @@ export default function Footer() {
             >
               📞 Hemen Ara
             </a>
-            <a
+           {/* Kontrast uyarısını çözen düzeltilmiş WhatsApp butonu */}
+<a
   href="https://wa.me/905453048671"
   target="_blank"
   rel="noopener noreferrer"
   aria-label="WhatsApp üzerinden teklif iste"
-  className="inline-flex items-center gap-2 rounded-full bg-green-600 hover:bg-green-700 text-white text-sm font-medium px-4 py-2 transition"
+  className="inline-flex items-center gap-2 rounded-full
+             bg-green-700 hover:bg-green-800
+             text-white font-semibold px-4 py-2
+             transition-colors focus:outline-none
+             focus-visible:ring-2 focus-visible:ring-white/70
+             focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f1115]"
 >
   💬 WhatsApp Teklif
 </a>
+
 
           </div>
         </div>
