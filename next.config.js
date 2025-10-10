@@ -1,13 +1,19 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // React geliştirme hatalarını erken farketmek için
   reactStrictMode: true,
+
+  // Güvenlik: X-Powered-By başlığını gizle
   poweredByHeader: false,
 
+  // Görsel formatları (modern formatlar)
   images: {
     formats: ['image/avif', 'image/webp'],
   },
 
+  // 🔒 Güvenlik başlıkları
   async headers() {
+    // CSP politikası — inline script/stil desteği ve GA için izinlerle optimize edildi
     const csp = [
       "default-src 'self'",
       "base-uri 'self'",
@@ -41,6 +47,7 @@ const nextConfig = {
     ];
   },
 
+  // 🔁 Yönlendirmeler
   async redirects() {
     return [
       { source: '/services', destination: '/hizmetler', permanent: true },
@@ -52,4 +59,5 @@ const nextConfig = {
   },
 };
 
+// Dışa aktar
 module.exports = nextConfig;
