@@ -160,11 +160,13 @@ export default function Navbar() {
                 İletişim
               </Link>
 
+              {/* WhatsApp CTA (Desktop) - kontrast düzeltildi */}
               <a
                 href="https://wa.me/905453048671"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-2 inline-flex items-center rounded-lg bg-[#22c55e] px-3 py-2 text-white text-sm font-semibold hover:opacity-90"
+                className="ml-2 inline-flex items-center rounded-lg px-3 py-2 text-white text-sm font-semibold 
+                           bg-[#15803d] hover:bg-[#166534] transition"
               >
                 WhatsApp Teklif
               </a>
@@ -206,7 +208,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* === Overlay: header dışı, boş alana tıklayınca kapanır === */}
+      {/* Overlay – boş alana tıklayınca kapanır */}
       {mobileOpen && (
         <button
           type="button"
@@ -216,15 +218,14 @@ export default function Navbar() {
         />
       )}
 
-      {/* === Mobil Menü Paneli (boş alanda kapat) === */}
+      {/* Mobil Menü Paneli */}
       <div
         id="mobile-menu"
         role="dialog"
         aria-modal="true"
         aria-label="Mobil menü"
         onClick={(e) => {
-          // Panelin boş dış alanına tıklanırsa kapat
-          if (e.target === e.currentTarget) setMobileOpen(false);
+          if (e.target === e.currentTarget) setMobileOpen(false); // panel boşluğu tıklayınca kapat
         }}
         className={[
           "md:hidden fixed z-50 left-0 right-0 top-16",
@@ -234,7 +235,6 @@ export default function Navbar() {
         ].join(" ")}
       >
         <div className="px-4 py-3 space-y-3 max-h-[70vh] overflow-y-auto">
-          {/* Hakkımızda */}
           <Link
             href="/hakkimizda"
             onClick={() => setMobileOpen(false)}
@@ -289,7 +289,6 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* İletişim */}
           <Link
             href="/iletisim"
             onClick={() => setMobileOpen(false)}
@@ -298,12 +297,13 @@ export default function Navbar() {
             İletişim
           </Link>
 
-          {/* WhatsApp CTA */}
+          {/* WhatsApp CTA (Mobil) - kontrast düzeltildi */}
           <a
             href="https://wa.me/905453048671"
             target="_blank"
             rel="noopener noreferrer"
-            className="block text-center mt-3 rounded-lg bg-[#22c55e] px-3 py-2 text-white text-sm font-semibold hover:opacity-90"
+            className="block text-center mt-3 rounded-lg px-3 py-2 text-white text-sm font-semibold 
+                       bg-[#15803d] hover:bg-[#166534] transition"
             onClick={() => setMobileOpen(false)}
           >
             WhatsApp Teklif
