@@ -110,12 +110,17 @@ export default function CorporateEvents() {
           Sahne, podyum, LED ekran, ses–ışık ve yayın çözümleri için hemen iletişime geçin.
         </p>
         <div className="flex justify-center gap-3">
-          <a href="tel:+905453048671" className="px-5 py-3 rounded-lg bg-primary text-white font-semibold hover:opacity-90">
+          <a
+            href="tel:+905453048671"
+            className="px-5 py-3 rounded-lg text-white font-semibold bg-[#6d28d9] hover:bg-[#5b21b6] transition"
+          >
             Telefonla Görüş
           </a>
-          <a href="https://wa.me/905453048671?text=Merhaba%2C+kurumsal+etkinlik+i\u00E7in+teklif+almak+istiyorum."
-             rel="noopener"
-             className="px-5 py-3 rounded-lg bg-green-600 text-white font-semibold hover:opacity-90">
+          <a
+            href="https://wa.me/905453048671?text=Merhaba%2C+kurumsal+etkinlik+i%C3%A7in+teklif+almak+istiyorum."
+            rel="noopener"
+            className="px-5 py-3 rounded-lg text-white font-semibold bg-[#15803d] hover:bg-[#166534] transition"
+          >
             WhatsApp
           </a>
         </div>
