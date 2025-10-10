@@ -87,13 +87,15 @@ export default function Footer() {
               📞 Hemen Ara
             </a>
             <a
-              href="https://wa.me/905453048671"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-green-600 hover:bg-green-700 text-white text-sm font-medium px-4 py-2 transition"
-            >
-              💬 WhatsApp Teklif
-            </a>
+  href="https://wa.me/905453048671"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="WhatsApp üzerinden teklif iste"
+  className="inline-flex items-center gap-2 rounded-full bg-green-600 hover:bg-green-700 text-white text-sm font-medium px-4 py-2 transition"
+>
+  💬 WhatsApp Teklif
+</a>
+
           </div>
         </div>
       </div>
