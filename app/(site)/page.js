@@ -1,3 +1,4 @@
+// app/(site)/page.js
 import Image from "next/image";
 import ServicesTabs from "../../components/ServicesTabs";
 import ProjectsGallery from "../../components/ProjectsGallery";
@@ -32,20 +33,20 @@ export default function HomePage() {
           <div className="flex justify-center gap-4">
             <a
               href="tel:+905453048671"
-              className="px-6 py-3 rounded-lg bg-primary text-white font-semibold hover:opacity-90"
+              className="px-6 py-3 rounded-lg bg-[#6d28d9] text-white font-semibold hover:bg-[#5b21b6] transition"
             >
               Hemen Ara
             </a>
             <a
               href="https://wa.me/905453048671?text=Merhaba%2C+teklif+almak+istiyorum."
               rel="noopener"
-              className="px-6 py-3 rounded-lg bg-green-600 text-white font-semibold hover:opacity-90"
+              className="px-6 py-3 rounded-lg bg-[#15803d] text-white font-semibold hover:bg-[#166534] transition"
             >
               WhatsApp Teklif
             </a>
           </div>
 
-          {/* --- ROZETLER --- */}
+          {/* ROZETLER */}
           <ul className="mt-6 grid max-w-3xl mx-auto grid-cols-1 sm:grid-cols-3 gap-3">
             <li className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white border border-white/20 backdrop-blur">
               <span>⭐</span>
@@ -61,13 +62,13 @@ export default function HomePage() {
             </li>
           </ul>
 
-          {/* --- ÜCRETSİZ DANIŞMANLIK --- */}
+          {/* ÜCRETSİZ DANIŞMANLIK */}
           <div className="mt-10 text-center">
             <div className="text-5xl mb-3">🎧</div>
-            {/* Hero içi alt başlık: H3 kalabilir */}
-            <h3 className="text-white text-2xl md:text-3xl font-semibold mb-2">
+            {/* H2 — Lighthouse başlık sırası */}
+            <h2 className="text-white text-2xl md:text-3xl font-semibold mb-2">
               Organizasyonunuz için Ücretsiz Danışmanlık
-            </h3>
+            </h2>
             <p className="text-white/90 max-w-3xl mx-auto">
               Etkinliğiniz için en doğru sahne, podyum, ses-ışık ve ekran çözümlerini
               ücretsiz danışmanlık hizmetimizle öğrenin.
@@ -76,184 +77,80 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* HİZMETLER – SEKME (Bileşen içinde H1 olmadığına emin olalım) */}
+      {/* HİZMETLER – SEKME */}
       <ServicesTabs />
 
-      {/* Galeri (bileşende başlık varsa H2 olmalı) */}
+      {/* GALERİ */}
       <ProjectsGallery />
 
-      {/* Bizi Neden Tercih Etmelisiniz */}
+      {/* NEDEN BİZ */}
       <section className="container py-16">
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">
           Bizi Neden Tercih Etmelisiniz?
         </h2>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {/* 1 */}
-          <div className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
-            <span className="text-3xl">⭐</span>
-            <h3 className="font-semibold text-lg mt-2 mb-1">Yüksek Müşteri Memnuniyeti</h3>
-            <p className="text-sm text-neutral-600">
-              Her organizasyonda ortalama %100’e yakın müşteri memnuniyeti sağlıyoruz.
-            </p>
-          </div>
-
-          {/* 2 */}
-          <div className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
-            <span className="text-3xl">⚡</span>
-            <h3 className="font-semibold text-lg mt-2 mb-1">Hızlı ve Profesyonel Kurulum</h3>
-            <p className="text-sm text-neutral-600">
-              Aynı gün içinde sahne, podyum ve ekipmanlarınızı anahtar teslim kuruyoruz.
-            </p>
-          </div>
-
-          {/* 3 */}
-          <div className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
-            <span className="text-3xl">🎤</span>
-            <h3 className="font-semibold text-lg mt-2 mb-1">Güncel ve Güçlü Ekipmanlar</h3>
-            <p className="text-sm text-neutral-600">
-              LED ekran, ses-ışık sistemleri, çadır ve podyum çözümlerinde en yeni teknolojiler.
-            </p>
-          </div>
-
-          {/* 4 */}
-          <div className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
-            <span className="text-3xl">👷</span>
-            <h3 className="font-semibold text-lg mt-2 mb-1">Deneyimli Teknik Ekip</h3>
-            <p className="text-sm text-neutral-600">
-              Güvenli, planlı ve sorunsuz kurulum için profesyonel ekibimiz her zaman yanınızda.
-            </p>
-          </div>
-
-          {/* 5 */}
-          <div className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
-            <span className="text-3xl">💰</span>
-            <h3 className="font-semibold text-lg mt-2 mb-1">Uygun Fiyat Garantisi</h3>
-            <p className="text-sm text-neutral-600">
-              Türkiye genelinde en rekabetçi fiyatlarla kaliteli hizmet sunuyoruz.
-            </p>
-          </div>
-
-          {/* 6 */}
-          <div className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
-            <span className="text-3xl">🚚</span>
-            <h3 className="font-semibold text-lg mt-2 mb-1">Türkiye Geneli Hizmet</h3>
-            <p className="text-sm text-neutral-600">
-              İstanbul’dan Adana’ya, Türkiye’nin her yerinde etkinlik kurulumu yapıyoruz.
-            </p>
-          </div>
+          {[
+            ["⭐", "Yüksek Müşteri Memnuniyeti", "Her organizasyonda ortalama %100’e yakın müşteri memnuniyeti sağlıyoruz."],
+            ["⚡", "Hızlı ve Profesyonel Kurulum", "Aynı gün içinde sahne, podyum ve ekipmanlarınızı anahtar teslim kuruyoruz."],
+            ["🎤", "Güncel ve Güçlü Ekipmanlar", "LED ekran, ses-ışık sistemleri, çadır ve podyum çözümlerinde en yeni teknolojiler."],
+            ["👷", "Deneyimli Teknik Ekip", "Güvenli, planlı ve sorunsuz kurulum için profesyonel ekibimiz her zaman yanınızda."],
+            ["💰", "Uygun Fiyat Garantisi", "Türkiye genelinde en rekabetçi fiyatlarla kaliteli hizmet sunuyoruz."],
+            ["🚚", "Türkiye Geneli Hizmet", "İstanbul’dan Adana’ya, Türkiye’nin her yerinde etkinlik kurulumu yapıyoruz."]
+          ].map(([icon, title, desc], i) => (
+            <div key={i} className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+              <span className="text-3xl">{icon}</span>
+              <h3 className="font-semibold text-lg mt-2 mb-1">{title}</h3>
+              <p className="text-sm text-neutral-600">{desc}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Kurumsal Etkinlikler (bileşende H1 yoksa sorun yok) */}
+      {/* KURUMSAL ETKİNLİKLER */}
       <CorporateEvents />
 
-      {/* --- SIK SORULAN SORULAR --- */}
+      {/* SSS */}
       <section className="container py-14 md:py-20">
         <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">
           Sık Sorulan Sorular
         </h2>
 
         <div className="space-y-4 max-w-3xl mx-auto">
-          {/* 1 */}
-          <details className="group border rounded-lg p-4 [&>summary::-webkit-details-marker]:hidden">
-            <summary className="flex justify-between items-center cursor-pointer">
-              <span className="font-semibold">Podyum kurulumu ne kadar sürer?</span>
-              <svg
-                className="ml-2 h-5 w-5 shrink-0 text-neutral-800 transition-transform group-open:rotate-90"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M8 5l8 7-8 7" />
-              </svg>
-            </summary>
-            <p className="mt-2 text-neutral-600">
-              Podyum kurulumu, ölçülere ve zemin koşullarına göre değişmekle birlikte
-              genellikle 1–3 saat arasında tamamlanır. Teknik ekibimiz güvenli ve
-              hızlı montaj yapar.
-            </p>
-          </details>
-
-          {/* 2 */}
-          <details className="group border rounded-lg p-4 [&>summary::-webkit-details-marker]:hidden">
-            <summary className="flex justify-between items-center cursor-pointer">
-              <span className="font-semibold">LED ekranlar dış mekanda kullanılabilir mi?</span>
-              <svg
-                className="ml-2 h-5 w-5 shrink-0 text-neutral-800 transition-transform group-open:rotate-90"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M8 5l8 7-8 7" />
-              </svg>
-            </summary>
-            <p className="mt-2 text-neutral-600">
-              Evet, IP65 korumalı LED ekranlarımız yağmur ve güneş ışığına karşı dayanıklıdır. 
-              Açık hava konserleri, mitingler ve festivaller için güvenle kullanılabilir.
-            </p>
-          </details>
-
-          {/* 3 */}
-          <details className="group border rounded-lg p-4 [&>summary::-webkit-details-marker]:hidden">
-            <summary className="flex justify-between items-center cursor-pointer">
-              <span className="font-semibold">Ses ve ışık sistemlerinde teknik ekip sağlıyor musunuz?</span>
-              <svg
-                className="ml-2 h-5 w-5 shrink-0 text-neutral-800 transition-transform group-open:rotate-90"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M8 5l8 7-8 7" />
-              </svg>
-            </summary>
-            <p className="mt-2 text-neutral-600">
-              Evet, profesyonel ses ve ışık sistemleri kiralama hizmetimizde her zaman teknik ekip
-              desteği sunuyoruz. Kurulum, canlı yönetim ve etkinlik boyunca anlık destek dahildir.
-            </p>
-          </details>
-
-          {/* 4 */}
-          <details className="group border rounded-lg p-4 [&>summary::-webkit-details-marker]:hidden">
-            <summary className="flex justify-between items-center cursor-pointer">
-              <span className="font-semibold">Çadır kiralamada kurulum ve söküm hizmeti dahil mi?</span>
-              <svg
-                className="ml-2 h-5 w-5 shrink-0 text-neutral-800 transition-transform group-open:rotate-90"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M8 5l8 7-8 7" />
-              </svg>
-            </summary>
-            <p className="mt-2 text-neutral-600">
-              Evet, çadır kiralama hizmetimizde kurulum ve söküm hizmeti fiyata dahildir. 
-              Ayrıca zemin kaplama, güvenlik önlemleri ve yan aksesuarlar da talebe göre eklenebilir.
-            </p>
-          </details>
+          {[
+            ["Podyum kurulumu ne kadar sürer?", "Podyum kurulumu, ölçülere ve zemin koşullarına göre değişmekle birlikte genellikle 1–3 saat arasında tamamlanır. Teknik ekibimiz güvenli ve hızlı montaj yapar."],
+            ["LED ekranlar dış mekanda kullanılabilir mi?", "Evet, IP65 korumalı LED ekranlarımız yağmur ve güneş ışığına karşı dayanıklıdır. Açık hava konserleri, mitingler ve festivaller için güvenle kullanılabilir."],
+            ["Ses ve ışık sistemlerinde teknik ekip sağlıyor musunuz?", "Evet, profesyonel ses ve ışık sistemleri kiralama hizmetimizde her zaman teknik ekip desteği sunuyoruz. Kurulum, canlı yönetim ve etkinlik boyunca anlık destek dahildir."],
+            ["Çadır kiralamada kurulum ve söküm hizmeti dahil mi?", "Evet, çadır kiralama hizmetimizde kurulum ve söküm hizmeti fiyata dahildir. Ayrıca zemin kaplama, güvenlik önlemleri ve yan aksesuarlar da talebe göre eklenebilir."]
+          ].map(([q, a], i) => (
+            <details
+              key={i}
+              className="group border rounded-lg p-4 [&>summary::-webkit-details-marker]:hidden"
+            >
+              <summary className="flex justify-between items-center cursor-pointer">
+                <span className="font-semibold">{q}</span>
+                <svg
+                  className="ml-2 h-5 w-5 shrink-0 text-neutral-800 transition-transform group-open:rotate-90"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 5l8 7-8 7" />
+                </svg>
+              </summary>
+              <p className="mt-2 text-neutral-600">{a}</p>
+            </details>
+          ))}
         </div>
 
-        {/* Buton */}
         <div className="text-center mt-8">
           <a
             href="/sss"
-            className="inline-block px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow hover:bg-primary/90 transition"
+            className="inline-block px-6 py-3 bg-[#6d28d9] text-white font-semibold rounded-lg shadow hover:bg-[#5b21b6] transition"
           >
             Tüm Soruları Gör
           </a>
@@ -261,4 +158,4 @@ export default function HomePage() {
       </section>
     </>
   );
-} 
+}
