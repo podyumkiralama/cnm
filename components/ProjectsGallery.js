@@ -7,145 +7,134 @@ import Image from "next/image";
 // Görsellerini /public/img/galeri/ altına koy
 const GALLERIES = {
   "Podyum Kiralama": [
- "/img/galeri/podyum-kiralama-1.webp",
-"/img/galeri/podyum-kiralama-2.webp",
-"/img/galeri/podyum-kiralama-3.webp",
-"/img/galeri/podyum-kiralama-4.webp",
-"/img/galeri/podyum-kiralama-5.webp",
-"/img/galeri/podyum-kiralama-6.webp",
-"/img/galeri/podyum-kiralama-7.webp",
-"/img/galeri/podyum-kiralama-8.webp",
-"/img/galeri/podyum-kiralama-9.webp",
-"/img/galeri/podyum-kiralama-10.webp",
-"/img/galeri/podyum-kiralama-11.webp",
-"/img/galeri/podyum-kiralama-12.webp",
-"/img/galeri/podyum-kiralama-13.webp",
-"/img/galeri/podyum-kiralama-14.webp",
-"/img/galeri/podyum-kiralama-15.webp",
-"/img/galeri/podyum-kiralama-16.webp",
-"/img/galeri/podyum-kiralama-17.webp",
-"/img/galeri/podyum-kiralama-18.webp",
-"/img/galeri/podyum-kiralama-19.webp",
-"/img/galeri/podyum-kiralama-20.webp",
-"/img/galeri/podyum-kiralama-21.webp",
-"/img/galeri/podyum-kiralama-22.webp",
-"/img/galeri/podyum-kiralama-23.webp",
-"/img/galeri/podyum-kiralama-24.webp",
-"/img/galeri/podyum-kiralama-25.webp",
-"/img/galeri/podyum-kiralama-26.webp",
-"/img/galeri/podyum-kiralama-27.webp",
-"/img/galeri/podyum-kiralama-28.webp",
-"/img/galeri/podyum-kiralama-29.webp",
-"/img/galeri/podyum-kiralama-30.webp",
-"/img/galeri/podyum-kiralama-31.webp",
-"/img/galeri/podyum-kiralama-32.webp",
-"/img/galeri/podyum-kiralama-33.webp",
-"/img/galeri/podyum-kiralama-34.webp",
-"/img/galeri/podyum-kiralama-35.webp",
-"/img/galeri/podyum-kiralama-36.webp",
-
+    "/img/galeri/podyum-kiralama-1.webp",
+    "/img/galeri/podyum-kiralama-2.webp",
+    "/img/galeri/podyum-kiralama-3.webp",
+    "/img/galeri/podyum-kiralama-4.webp",
+    "/img/galeri/podyum-kiralama-5.webp",
+    "/img/galeri/podyum-kiralama-6.webp",
+    "/img/galeri/podyum-kiralama-7.webp",
+    "/img/galeri/podyum-kiralama-8.webp",
+    "/img/galeri/podyum-kiralama-9.webp",
+    "/img/galeri/podyum-kiralama-10.webp",
+    "/img/galeri/podyum-kiralama-11.webp",
+    "/img/galeri/podyum-kiralama-12.webp",
+    "/img/galeri/podyum-kiralama-13.webp",
+    "/img/galeri/podyum-kiralama-14.webp",
+    "/img/galeri/podyum-kiralama-15.webp",
+    "/img/galeri/podyum-kiralama-16.webp",
+    "/img/galeri/podyum-kiralama-17.webp",
+    "/img/galeri/podyum-kiralama-18.webp",
+    "/img/galeri/podyum-kiralama-19.webp",
+    "/img/galeri/podyum-kiralama-20.webp",
+    "/img/galeri/podyum-kiralama-21.webp",
+    "/img/galeri/podyum-kiralama-22.webp",
+    "/img/galeri/podyum-kiralama-23.webp",
+    "/img/galeri/podyum-kiralama-24.webp",
+    "/img/galeri/podyum-kiralama-25.webp",
+    "/img/galeri/podyum-kiralama-26.webp",
+    "/img/galeri/podyum-kiralama-27.webp",
+    "/img/galeri/podyum-kiralama-28.webp",
+    "/img/galeri/podyum-kiralama-29.webp",
+    "/img/galeri/podyum-kiralama-30.webp",
+    "/img/galeri/podyum-kiralama-31.webp",
+    "/img/galeri/podyum-kiralama-32.webp",
+    "/img/galeri/podyum-kiralama-33.webp",
+    "/img/galeri/podyum-kiralama-34.webp",
+    "/img/galeri/podyum-kiralama-35.webp",
+    "/img/galeri/podyum-kiralama-36.webp",
   ],
   "LED Ekran Kiralama": [
-  "/img/galeri/led-ekran-kiralama-1.webp",
-"/img/galeri/led-ekran-kiralama-2.webp",
-"/img/galeri/led-ekran-kiralama-3.webp",
-"/img/galeri/led-ekran-kiralama-4.webp",
-"/img/galeri/led-ekran-kiralama-5.webp",
-"/img/galeri/led-ekran-kiralama-6.webp",
-"/img/galeri/led-ekran-kiralama-7.webp",
-"/img/galeri/led-ekran-kiralama-8.webp",
-"/img/galeri/led-ekran-kiralama-9.webp",
-"/img/galeri/led-ekran-kiralama-10.webp",
-"/img/galeri/led-ekran-kiralama-11.webp",
-"/img/galeri/led-ekran-kiralama-12.webp",
-"/img/galeri/led-ekran-kiralama-13.webp",
-"/img/galeri/led-ekran-kiralama-14.webp",
-"/img/galeri/led-ekran-kiralama-15.webp",
-"/img/galeri/led-ekran-kiralama-16.webp",
-"/img/galeri/led-ekran-kiralama-17.webp",
-"/img/galeri/led-ekran-kiralama-18.webp",
-"/img/galeri/led-ekran-kiralama-19.webp",
-"/img/galeri/led-ekran-kiralama-20.webp",
-"/img/galeri/led-ekran-kiralama-21.webp",
-"/img/galeri/led-ekran-kiralama-22.webp",
-"/img/galeri/led-ekran-kiralama-23.webp",
-"/img/galeri/led-ekran-kiralama-24.webp",
-"/img/galeri/led-ekran-kiralama-25.webp",
-"/img/galeri/led-ekran-kiralama-26.webp",
-"/img/galeri/led-ekran-kiralama-27.webp",
-"/img/galeri/led-ekran-kiralama-28.webp",
-"/img/galeri/led-ekran-kiralama-29.webp",
-"/img/galeri/led-ekran-kiralama-30.webp",
-"/img/galeri/led-ekran-kiralama-31.webp",
-"/img/galeri/led-ekran-kiralama-32.webp",
-"/img/galeri/led-ekran-kiralama-33.webp",
-"/img/galeri/led-ekran-kiralama-34.webp",
-"/img/galeri/led-ekran-kiralama-35.webp",
-"/img/galeri/led-ekran-kiralama-36.webp",
+    "/img/galeri/led-ekran-kiralama-1.webp",
+    "/img/galeri/led-ekran-kiralama-2.webp",
+    "/img/galeri/led-ekran-kiralama-3.webp",
+    "/img/galeri/led-ekran-kiralama-4.webp",
+    "/img/galeri/led-ekran-kiralama-5.webp",
+    "/img/galeri/led-ekran-kiralama-6.webp",
+    "/img/galeri/led-ekran-kiralama-7.webp",
+    "/img/galeri/led-ekran-kiralama-8.webp",
+    "/img/galeri/led-ekran-kiralama-9.webp",
+    "/img/galeri/led-ekran-kiralama-10.webp",
+    "/img/galeri/led-ekran-kiralama-11.webp",
+    "/img/galeri/led-ekran-kiralama-12.webp",
+    "/img/galeri/led-ekran-kiralama-13.webp",
+    "/img/galeri/led-ekran-kiralama-14.webp",
+    "/img/galeri/led-ekran-kiralama-15.webp",
+    "/img/galeri/led-ekran-kiralama-16.webp",
+    "/img/galeri/led-ekran-kiralama-17.webp",
+    "/img/galeri/led-ekran-kiralama-18.webp",
+    "/img/galeri/led-ekran-kiralama-19.webp",
+    "/img/galeri/led-ekran-kiralama-20.webp",
+    "/img/galeri/led-ekran-kiralama-21.webp",
+    "/img/galeri/led-ekran-kiralama-22.webp",
+    "/img/galeri/led-ekran-kiralama-23.webp",
+    "/img/galeri/led-ekran-kiralama-24.webp",
+    "/img/galeri/led-ekran-kiralama-25.webp",
+    "/img/galeri/led-ekran-kiralama-26.webp",
+    "/img/galeri/led-ekran-kiralama-27.webp",
+    "/img/galeri/led-ekran-kiralama-28.webp",
+    "/img/galeri/led-ekran-kiralama-29.webp",
+    "/img/galeri/led-ekran-kiralama-30.webp",
+    "/img/galeri/led-ekran-kiralama-31.webp",
+    "/img/galeri/led-ekran-kiralama-32.webp",
+    "/img/galeri/led-ekran-kiralama-33.webp",
+    "/img/galeri/led-ekran-kiralama-34.webp",
+    "/img/galeri/led-ekran-kiralama-35.webp",
+    "/img/galeri/led-ekran-kiralama-36.webp",
   ],
   "Çadır Kiralama": [
-"/img/galeri/cadir-kiralama-1.webp",
-"/img/galeri/cadir-kiralama-2.webp",
-"/img/galeri/cadir-kiralama-3.webp",
-"/img/galeri/cadir-kiralama-4.webp",
-"/img/galeri/cadir-kiralama-5.webp",
-"/img/galeri/cadir-kiralama-6.webp",
-"/img/galeri/cadir-kiralama-7.webp",
-"/img/galeri/cadir-kiralama-8.webp",
-"/img/galeri/cadir-kiralama-9.webp",
-"/img/galeri/cadir-kiralama-10.webp",
-"/img/galeri/cadir-kiralama-11.webp",
-"/img/galeri/cadir-kiralama-12.webp",
-"/img/galeri/cadir-kiralama-13.webp",
-"/img/galeri/cadir-kiralama-14.webp",
-"/img/galeri/cadir-kiralama-15.webp",
-"/img/galeri/cadir-kiralama-16.webp",
-"/img/galeri/cadir-kiralama-17.webp",
-"/img/galeri/cadir-kiralama-18.webp",
-"/img/galeri/cadir-kiralama-19.webp",
+    "/img/galeri/cadir-kiralama-1.webp",
+    "/img/galeri/cadir-kiralama-2.webp",
+    "/img/galeri/cadir-kiralama-3.webp",
+    "/img/galeri/cadir-kiralama-4.webp",
+    "/img/galeri/cadir-kiralama-5.webp",
+    "/img/galeri/cadir-kiralama-6.webp",
+    "/img/galeri/cadir-kiralama-7.webp",
+    "/img/galeri/cadir-kiralama-8.webp",
+    "/img/galeri/cadir-kiralama-9.webp",
+    "/img/galeri/cadir-kiralama-10.webp",
+    "/img/galeri/cadir-kiralama-11.webp",
+    "/img/galeri/cadir-kiralama-12.webp",
+    "/img/galeri/cadir-kiralama-13.webp",
+    "/img/galeri/cadir-kiralama-14.webp",
+    "/img/galeri/cadir-kiralama-15.webp",
+    "/img/galeri/cadir-kiralama-16.webp",
+    "/img/galeri/cadir-kiralama-17.webp",
+    "/img/galeri/cadir-kiralama-18.webp",
+    "/img/galeri/cadir-kiralama-19.webp",
   ],
 };
 
 export default function ProjectsGallery() {
   const [isOpen, setIsOpen] = useState(false);
-  const [anim, setAnim] = useState(false); // fade/zoom animasyonu
+  const [anim, setAnim] = useState(false);
   const [title, setTitle] = useState("");
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
 
   // touch swipe
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
-  const open = (groupTitle, images, startIndex) => {
+  const open = (groupTitle: string, images: string[], startIndex = 0) => {
     setTitle(groupTitle);
     setItems(images);
-    setIndex(startIndex || 0);
+    setIndex(startIndex);
     setIsOpen(true);
-    // animasyonu tetikle
-    requestAnimationFrame(function () {
-      setAnim(true);
-    });
+    requestAnimationFrame(() => setAnim(true));
   };
 
   const close = useCallback(() => {
-    // önce animasyonu kapat, sonra modalı
     setAnim(false);
-    setTimeout(function () {
-      setIsOpen(false);
-    }, 180);
+    setTimeout(() => setIsOpen(false), 180);
   }, []);
 
   const prev = useCallback(() => {
-    setIndex(function (i) {
-      return (i - 1 + items.length) % items.length;
-    });
+    setIndex((i) => (i - 1 + items.length) % items.length);
   }, [items.length]);
 
   const next = useCallback(() => {
-    setIndex(function (i) {
-      return (i + 1) % items.length;
-    });
+    setIndex((i) => (i + 1) % items.length);
   }, [items.length]);
 
   // modal açıkken body scroll kilidi + klavye
@@ -153,55 +142,54 @@ export default function ProjectsGallery() {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
-    const onKey = function (e) {
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowLeft") prev();
       if (e.key === "ArrowRight") next();
     };
     window.addEventListener("keydown", onKey);
-
-    return function () {
+    return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
     };
   }, [isOpen, close, prev, next]);
 
-  // touch swipe handlers (mobil)
-  const onTouchStart = function (e) {
+  // touch swipe (mobil)
+  const onTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.changedTouches[0].clientX;
   };
-  const onTouchEnd = function (e) {
+  const onTouchEnd = (e: React.TouchEvent) => {
     touchEndX.current = e.changedTouches[0].clientX;
     const delta = touchEndX.current - touchStartX.current;
-    if (Math.abs(delta) < 40) return;
-    if (delta > 0) prev(); else next();
+    if (Math.abs(delta) >= 40) (delta > 0 ? prev() : next());
   };
 
   return (
-    <section className="container py-14 md:py-16">
-      <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">Yaptıklarımız</h2>
+    <section
+      className="container py-14 md:py-16"
+      aria-labelledby="gallery-heading"
+    >
+      <h2 id="gallery-heading" className="text-2xl md:text-3xl font-bold text-center mb-10">
+        Yaptıklarımız
+      </h2>
 
       {/* mobil uyumlu grid: 1 / 2 / 3 sütun */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {Object.entries(GALLERIES).map(function (pair) {
-          const groupTitle = pair[0];
-          const images = pair[1];
+        {Object.entries(GALLERIES).map(([groupTitle, images]) => {
           const cover = images[0];
-
           return (
             <div key={groupTitle} className="space-y-3">
               <h3 className="text-lg font-semibold">{groupTitle}</h3>
 
               <button
                 type="button"
-                onClick={function(){ open(groupTitle, images, 0); }}
+                onClick={() => open(groupTitle, images, 0)}
                 className="group relative w-full h-44 md:h-56 overflow-hidden rounded-2xl border bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/60"
-                aria-label={groupTitle + " galeriyi aç"}
+                aria-label={`${groupTitle} galeriyi aç`}
               >
                 <Image
                   src={cover}
-                  alt={groupTitle + " kapak görseli"}
+                  alt={`${groupTitle} kapak görseli`}
                   fill
                   sizes="(min-width: 1024px) 33vw, 100vw"
                   className="object-cover group-hover:scale-105 transition-transform"
@@ -220,11 +208,15 @@ export default function ProjectsGallery() {
       {/* LIGHTBOX */}
       {isOpen && (
         <div
-          className={"fixed inset-0 z-[9999] flex items-center justify-center p-3 bg-black/80 backdrop-blur-sm transition-opacity duration-200 " + (anim ? "opacity-100" : "opacity-0")}
+          className={`fixed inset-0 z-[9999] flex items-center justify-center p-3 bg-black/80 backdrop-blur-sm transition-opacity duration-200 ${
+            anim ? "opacity-100" : "opacity-0"
+          }`}
           role="dialog"
           aria-modal="true"
-          aria-label={title + " lightbox"}
-          onClick={function(e){ if (e.target === e.currentTarget) close(); }}
+          aria-label={`${title} lightbox`}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) close();
+          }}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
@@ -237,38 +229,33 @@ export default function ProjectsGallery() {
             ✕
           </button>
 
-       {/* Önceki / Sonraki */}
-{/* Önceki / Sonraki */}
-<button
-  className="absolute top-1/2 left-4 -translate-y-1/2 
-             bg-black/40 hover:bg-black/60 text-white 
-             rounded-full w-12 h-12 md:w-16 md:h-16 
-             flex items-center justify-center 
-             text-3xl md:text-5xl shadow-lg transition"
-  onClick={prev}
-  aria-label="Önceki"
->
-  ‹
-</button>
+          {/* Önceki / Sonraki */}
+          <button
+            className="absolute top-1/2 left-4 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white rounded-full w-12 h-12 md:w-16 md:h-16 flex items-center justify-center text-3xl md:text-5xl shadow-lg transition"
+            onClick={prev}
+            aria-label="Önceki"
+          >
+            ‹
+          </button>
 
-<button
-  className="absolute top-1/2 right-4 -translate-y-1/2 
-             bg-black/40 hover:bg-black/60 text-white 
-             rounded-full w-12 h-12 md:w-16 md:h-16 
-             flex items-center justify-center 
-             text-3xl md:text-5xl shadow-lg transition"
-  onClick={next}
-  aria-label="Sonraki"
->
-  ›
-</button>
+          <button
+            className="absolute top-1/2 right-4 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white rounded-full w-12 h-12 md:w-16 md:h-16 flex items-center justify-center text-3xl md:text-5xl shadow-lg transition"
+            onClick={next}
+            aria-label="Sonraki"
+          >
+            ›
+          </button>
 
-          {/* Büyük görsel: zoom/fade anim */}
-          <div className={"relative w-full max-w-5xl aspect-[16/10] transform transition-transform duration-200 " + (anim ? "scale-100" : "scale-95")}>
+          {/* Büyük görsel */}
+          <div
+            className={`relative w-full max-w-5xl aspect-[16/10] transform transition-transform duration-200 ${
+              anim ? "scale-100" : "scale-95"
+            }`}
+          >
             <Image
               key={items[index]}
               src={items[index]}
-              alt={title + " görseli " + (index + 1)}
+              alt={`${title} görseli ${index + 1}`}
               fill
               sizes="(min-width: 1024px) 1024px, 100vw"
               className="object-contain"
@@ -278,7 +265,7 @@ export default function ProjectsGallery() {
 
           {/* Başlık / sayaç */}
           <div className="absolute bottom-4 left-0 right-0 text-center text-white/90 text-sm">
-            {title + " — " + (index + 1) + "/" + items.length}
+            {`${title} — ${index + 1}/${items.length}`}
           </div>
         </div>
       )}
