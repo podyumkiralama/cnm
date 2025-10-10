@@ -1,19 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // React geliştirme hatalarını erken farketmek için
   reactStrictMode: true,
-
-  // Güvenlik: X-Powered-By başlığını gizle
   poweredByHeader: false,
 
-  // Görsel formatları (modern formatlar)
   images: {
     formats: ['image/avif', 'image/webp'],
   },
 
-  // 🔒 Güvenlik başlıkları
   async headers() {
-    // CSP politikası — inline script/stil desteği ve GA için izinlerle optimize edildi
     const csp = [
       "default-src 'self'",
       "base-uri 'self'",
@@ -33,23 +27,79 @@ const nextConfig = {
       {
         source: '/:path*',
         headers: [
-          { key: 'Content-Security-Policy', value: csp },
-          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains; preload' },
-          { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-          { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
-          { key: 'X-DNS-Prefetch-Control', value: 'on' },
+          // ✅ HTTPS yönlendirmesi (HSTS)
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=31536000; includeSubDomains; preload',
+          },
+
+          // ✅ CSP
+          {
+            key: 'Content-Security-Policy',
+            value: csp,
+          },
+
+          // ✅ Clickjacking koruması
+          {
+            key: 'X-Frame-Options',
+            value: 'SAMEORIGIN',
+          },
+
+          // ✅ MIME tip koruması
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
+          },
+
+          // ✅ COOP ve CORP
+          {
+            key: 'Cross-Origin-Opener-Policy',
+            value: 'same-origin',
+          },
+          {
+            key: 'Cross-Origin-Resource-Policy',
+            value: 'same-origin',
+          },
+
+          // ✅ XSS önleme ve kaynak izolasyonu
+          {
+            key: 'Cross-Origin-Embedder-Policy',
+            value: 'require-corp',
+          },
+
+          // ✅ Yönlendirme bilgisi kısıtlaması
+          {
+            key: 'Referrer-Policy',
+            value: 'strict-origin-when-cross-origin',
+          },
+
+          // ✅ Gereksiz izinleri kapat
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=()',
+          },
+
+          // ✅ DNS prefetch açık
+          {
+            key: 'X-DNS-Prefetch-Control',
+            value: 'on',
+          },
         ],
       },
     ];
   },
 
-  // 🔁 Yönlendirmeler
   async redirects() {
     return [
+      // HTTPS’ye yönlendirme (Vercel tarafında çalışır)
+      {
+        source: '/(.*)',
+        has: [{ type: 'host', value: 'sahneva.com' }],
+        permanent: true,
+        destination: 'https://www.sahneva.com/:1',
+      },
+
+      // Sayfa yönlendirmeleri
       { source: '/services', destination: '/hizmetler', permanent: true },
       { source: '/services/podyum', destination: '/podyum-kiralama', permanent: true },
       { source: '/services/led-ekran', destination: '/led-ekran-kiralama', permanent: true },
@@ -59,5 +109,4 @@ const nextConfig = {
   },
 };
 
-// Dışa aktar
 module.exports = nextConfig;
