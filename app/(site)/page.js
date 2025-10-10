@@ -90,13 +90,19 @@ export default function HomePage() {
           Bizi Neden Tercih Etmelisiniz?
         </h2>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
-            ["⭐", "Yüksek Müşteri Memnuniyeti", "Her organizasyonda ortalama %100’e yakın müşteri memnuniyeti sağlıyoruz."],
-            ["⚡", "Hızlı ve Profesyonel Kurulum", "Aynı gün içinde sahne, podyum ve ekipmanlarınızı anahtar teslim kuruyoruz."],
-            ["🎤", "Güncel ve Güçlü Ekipmanlar", "LED ekran, ses-ışık sistemleri, çadır ve podyum çözümlerinde en yeni teknolojiler."],
-            ["👷", "Deneyimli Teknik Ekip", "Güvenli, planlı ve sorunsuz kurulum için profesyonel ekibimiz her zaman yanınızda."],
-            ["💰", "Uygun Fiyat Garantisi", "Türkiye genelinde en rekabetçi fiyatlarla kaliteli hizmet sunuyoruz."],
-            ["🚚", "Türkiye Geneli Hizmet", "İstanbul ve Türkiye’nin her yerinde etkinlik kurulumu yapıyoruz."],
-          ].map(([icon, title, desc], i) => (
-            <div key={i} className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+  {[
+    ["⭐", "Yüksek Müşteri Memnuniyeti", "Her organizasyonda ortalama %100’e yakın müşteri memnuniyeti sağlıyoruz."],
+    ["⚡", "Hızlı ve Profesyonel Kurulum", "Aynı gün içinde sahne, podyum ve ekipmanlarınızı anahtar teslim kuruyoruz."],
+    ["🎤", "Güncel ve Güçlü Ekipmanlar", "LED ekran, ses-ışık sistemleri, çadır ve podyum çözümlerinde en yeni teknolojiler."],
+    ["👷", "Deneyimli Teknik Ekip", "Güvenli, planlı ve sorunsuz kurulum için profesyonel ekibimiz her zaman yanınızda."],
+    ["💰", "Uygun Fiyat Garantisi", "Türkiye genelinde en rekabetçi fiyatlarla kaliteli hizmet sunuyoruz."],
+    ["🚚", "Türkiye Geneli Hizmet", "İstanbul’dan Adana’ya, Türkiye’nin her yerinde etkinlik kurulumu yapıyoruz."]
+  ].map(([icon, title, desc], i) => (
+    <div key={i} className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+      <span className="text-3xl">{icon}</span>
+      <h3 className="font-semibold text-lg mt-2 mb-1">{title}</h3>
+      <p className="text-sm text-neutral-600">{desc}</p>
+    </div>
+  ))}
+</div>
