@@ -18,6 +18,7 @@ export default function HomePage() {
           className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
+
         <div className="relative z-10 container py-20 md:py-32 text-center">
           {/* Tekil H1 */}
           <h1 className="text-white text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">
@@ -65,7 +66,7 @@ export default function HomePage() {
           {/* ÜCRETSİZ DANIŞMANLIK */}
           <div className="mt-10 text-center">
             <div className="text-5xl mb-3">🎧</div>
-            {/* H2 — Lighthouse başlık sırası */}
+            {/* H2 — Lighthouse uyumlu */}
             <h2 className="text-white text-2xl md:text-3xl font-semibold mb-2">
               Organizasyonunuz için Ücretsiz Danışmanlık
             </h2>
@@ -91,14 +92,41 @@ export default function HomePage() {
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[
-            ["⭐", "Yüksek Müşteri Memnuniyeti", "Her organizasyonda ortalama %100’e yakın müşteri memnuniyeti sağlıyoruz."],
-            ["⚡", "Hızlı ve Profesyonel Kurulum", "Aynı gün içinde sahne, podyum ve ekipmanlarınızı anahtar teslim kuruyoruz."],
-            ["🎤", "Güncel ve Güçlü Ekipmanlar", "LED ekran, ses-ışık sistemleri, çadır ve podyum çözümlerinde en yeni teknolojiler."],
-            ["👷", "Deneyimli Teknik Ekip", "Güvenli, planlı ve sorunsuz kurulum için profesyonel ekibimiz her zaman yanınızda."],
-            ["💰", "Uygun Fiyat Garantisi", "Türkiye genelinde en rekabetçi fiyatlarla kaliteli hizmet sunuyoruz."],
-            ["🚚", "Türkiye Geneli Hizmet", "İstanbul’dan Adana’ya, Türkiye’nin her yerinde etkinlik kurulumu yapıyoruz."]
+            [
+              "⭐",
+              "Yüksek Müşteri Memnuniyeti",
+              "Her organizasyonda ortalama %100’e yakın müşteri memnuniyeti sağlıyoruz.",
+            ],
+            [
+              "⚡",
+              "Hızlı ve Profesyonel Kurulum",
+              "Aynı gün içinde sahne, podyum ve ekipmanlarınızı anahtar teslim kuruyoruz.",
+            ],
+            [
+              "🎤",
+              "Güncel ve Güçlü Ekipmanlar",
+              "LED ekran, ses-ışık sistemleri, çadır ve podyum çözümlerinde en yeni teknolojiler.",
+            ],
+            [
+              "👷",
+              "Deneyimli Teknik Ekip",
+              "Güvenli, planlı ve sorunsuz kurulum için profesyonel ekibimiz her zaman yanınızda.",
+            ],
+            [
+              "💰",
+              "Uygun Fiyat Garantisi",
+              "Türkiye genelinde en rekabetçi fiyatlarla kaliteli hizmet sunuyoruz.",
+            ],
+            [
+              "🚚",
+              "Türkiye Geneli Hizmet",
+              "İstanbul’dan Adana’ya, Türkiye’nin her yerinde etkinlik kurulumu yapıyoruz.",
+            ],
           ].map(([icon, title, desc], i) => (
-            <div key={i} className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+            <div
+              key={i}
+              className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition"
+            >
               <span className="text-3xl">{icon}</span>
               <h3 className="font-semibold text-lg mt-2 mb-1">{title}</h3>
               <p className="text-sm text-neutral-600">{desc}</p>
@@ -118,10 +146,22 @@ export default function HomePage() {
 
         <div className="space-y-4 max-w-3xl mx-auto">
           {[
-            ["Podyum kurulumu ne kadar sürer?", "Podyum kurulumu, ölçülere ve zemin koşullarına göre değişmekle birlikte genellikle 1–3 saat arasında tamamlanır. Teknik ekibimiz güvenli ve hızlı montaj yapar."],
-            ["LED ekranlar dış mekanda kullanılabilir mi?", "Evet, IP65 korumalı LED ekranlarımız yağmur ve güneş ışığına karşı dayanıklıdır. Açık hava konserleri, mitingler ve festivaller için güvenle kullanılabilir."],
-            ["Ses ve ışık sistemlerinde teknik ekip sağlıyor musunuz?", "Evet, profesyonel ses ve ışık sistemleri kiralama hizmetimizde her zaman teknik ekip desteği sunuyoruz. Kurulum, canlı yönetim ve etkinlik boyunca anlık destek dahildir."],
-            ["Çadır kiralamada kurulum ve söküm hizmeti dahil mi?", "Evet, çadır kiralama hizmetimizde kurulum ve söküm hizmeti fiyata dahildir. Ayrıca zemin kaplama, güvenlik önlemleri ve yan aksesuarlar da talebe göre eklenebilir."]
+            [
+              "Podyum kurulumu ne kadar sürer?",
+              "Podyum kurulumu, ölçülere ve zemin koşullarına göre değişmekle birlikte genellikle 1–3 saat arasında tamamlanır. Teknik ekibimiz güvenli ve hızlı montaj yapar.",
+            ],
+            [
+              "LED ekranlar dış mekanda kullanılabilir mi?",
+              "Evet, IP65 korumalı LED ekranlarımız yağmur ve güneş ışığına karşı dayanıklıdır. Açık hava konserleri, mitingler ve festivaller için güvenle kullanılabilir.",
+            ],
+            [
+              "Ses ve ışık sistemlerinde teknik ekip sağlıyor musunuz?",
+              "Evet, profesyonel ses ve ışık sistemleri kiralama hizmetimizde her zaman teknik ekip desteği sunuyoruz. Kurulum, canlı yönetim ve etkinlik boyunca anlık destek dahildir.",
+            ],
+            [
+              "Çadır kiralamada kurulum ve söküm hizmeti dahil mi?",
+              "Evet, çadır kiralama hizmetimizde kurulum ve söküm hizmeti fiyata dahildir. Ayrıca zemin kaplama, güvenlik önlemleri ve yan aksesuarlar da talebe göre eklenebilir.",
+            ],
           ].map(([q, a], i) => (
             <details
               key={i}
