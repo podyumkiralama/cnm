@@ -67,9 +67,9 @@ export default function HomePage() {
           {/* --- ÜCRETSİZ DANIŞMANLIK --- */}
           <div className="mt-10 text-center">
             <div className="text-5xl mb-3">🎧</div>
-            <h3 className="text-white text-2xl md:text-3xl font-semibold mb-2">
+            <h2 className="text-white text-2xl md:text-3xl font-semibold mb-2">
               Organizasyonunuz için Ücretsiz Danışmanlık
-            </h3>
+            </h2>
             <p className="text-white/90 max-w-3xl mx-auto">
               Etkinliğiniz için en doğru sahne, podyum, ses-ışık ve ekran çözümlerini
               ücretsiz danışmanlık hizmetimizle öğrenin.
