@@ -2,6 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+
   images: {
     formats: ['image/avif', 'image/webp'],
   },
@@ -12,13 +13,13 @@ const nextConfig = {
       "base-uri 'self'",
       "object-src 'none'",
       "frame-ancestors 'self'",
-      "img-src 'self' data: https:",
-      "font-src 'self'",
-      "script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com",
-      "connect-src 'self' https://www.google-analytics.com",
-      // ⚙️ Bu satırlar stil engellemesini çözer
-      "style-src 'self' 'unsafe-inline'",
-      "style-src-elem 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data:",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.googletagmanager.com https://www.google-analytics.com",
+      "connect-src 'self' blob: https://www.google-analytics.com https://region1.google-analytics.com https://stats.g.doubleclick.net",
+      "worker-src 'self' blob:",
+      "style-src 'self' 'unsafe-inline' blob:",
+      "style-src-elem 'self' 'unsafe-inline' blob:",
       "style-src-attr 'unsafe-inline'",
     ].join('; ');
 
