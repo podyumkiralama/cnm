@@ -16,15 +16,18 @@ export default function Footer() {
 
           {/* Sosyal */}
           <div className="flex gap-3 mt-4">
-            <a href="#" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 hover:border-white/30 hover:bg-white/5 transition">📷</a>
-            <a href="#" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 hover:border-white/30 hover:bg-white/5 transition">▶</a>
-            <a href="#" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 hover:border-white/30 hover:bg-white/5 transition">💼</a>
+            <a href="#" aria-label="Instagram" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 hover:border-white/30 hover:bg-white/5 transition">📷</a>
+            <a href="#" aria-label="YouTube" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 hover:border-white/30 hover:bg-white/5 transition">▶</a>
+            <a href="#" aria-label="LinkedIn" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 hover:border-white/30 hover:bg-white/5 transition">💼</a>
           </div>
         </div>
 
         {/* Sütun 2: Hizmetler */}
         <div>
-          <h4 className="text-white font-semibold mb-3 tracking-wide">Hizmetler</h4>
+          <p role="heading" aria-level={2} className="text-white font-semibold mb-3 tracking-wide">
+  Hizmetler
+</p>
+
           <ul className="space-y-2 text-sm">
             <li><a href="/podyum-kiralama" className="hover:text-white transition-colors">Podyum Kiralama</a></li>
             <li><a href="/led-ekran-kiralama" className="hover:text-white transition-colors">LED Ekran Kiralama</a></li>
@@ -36,7 +39,10 @@ export default function Footer() {
 
         {/* Sütun 3: Hızlı Erişim */}
         <div>
-          <h4 className="text-white font-semibold mb-3 tracking-wide">Hızlı Erişim</h4>
+          <p role="heading" aria-level={2} className="text-white font-semibold mb-3 tracking-wide">
+  Hızlı Erişim
+</p>
+
           <ul className="space-y-2 text-sm">
             <li><a href="/hakkimizda" className="hover:text-white transition-colors">Hakkımızda</a></li>
             <li><a href="/hizmetler" className="hover:text-white transition-colors">Hizmetler</a></li>
@@ -47,7 +53,10 @@ export default function Footer() {
 
         {/* Sütun 4: İletişim */}
         <div>
-          <h4 className="text-white font-semibold mb-3 tracking-wide">İletişim</h4>
+          <p role="heading" aria-level={2} className="text-white font-semibold mb-3 tracking-wide">
+  İletişim
+</p>
+
           <ul className="mt-3 space-y-2 text-sm">
             <li className="flex items-center gap-2">
               <span className="opacity-70">📍</span> İstanbul / Türkiye
