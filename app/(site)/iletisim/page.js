@@ -1,5 +1,6 @@
-// app/iletisim/page.jsx
-import Link from "next/link";
+// app/(site)/iletisim/page.jsx
+import React from "react";
+import ClientContactForm from "@/components/ClientContactForm";
 
 export const metadata = {
   title: "İletişim | Sahneva",
@@ -40,7 +41,6 @@ export default function ContactPage() {
           href={`tel:${PHONE}`}
           color="bg-indigo-600 hover:bg-indigo-700"
         />
-
         <ContactCard
           icon="💬"
           title="WhatsApp"
@@ -48,11 +48,10 @@ export default function ContactPage() {
           href={WHATSAPP_URL}
           color="bg-green-600 hover:bg-green-700"
         />
-
         <ContactCard
           icon="✉️"
-          title="E‑posta"
-          info="info@sahneva.com"
+          title="E-posta"
+          info={MAIL}
           href={`mailto:${MAIL}`}
           color="bg-neutral-800 hover:bg-black"
         />
@@ -68,70 +67,19 @@ export default function ContactPage() {
             width="100%"
             height="380"
             style={{ border: 0 }}
-            allowFullScreen=""
+            allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
+          />
         </div>
 
-        {/* Çalışan iletişim formu */}
-        <form
-          action="https://formspree.io/f/xanppven"
-          method="POST"
-          acceptCharset="UTF-8"
-          className="rounded-2xl border bg-white shadow-md p-8 space-y-5"
-        >
-          <h2 className="text-2xl font-bold text-neutral-800 mb-2">Hızlı Teklif Formu</h2>
-          <p className="text-neutral-600 text-sm mb-4">
-            Etkinlik bilgilerinizi bırakın, aynı gün dönüş yapalım.
-          </p>
-
-          <input
-            type="text"
-            name="name"
-            placeholder="Ad Soyad"
-            className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            required
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder="E-posta"
-            className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            required
-          />
-          <textarea
-            name="message"
-            placeholder="Etkinlik türü, tarih, şehir, kişi sayısı..."
-            className="w-full border rounded-lg p-3 h-32 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            required
-          ></textarea>
-
-          {/* Gizli alanlar */}
-          <input type="hidden" name="_subject" value="Sahneva | Yeni Hızlı Teklif" />
-          <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
-          <input type="hidden" name="_redirect" value="https://sahneva.com/tesekkurler" />
-
-          <button
-            type="submit"
-            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg transition-colors"
-          >
-            Gönder
-          </button>
-
-          <p className="text-xs text-neutral-500 mt-2">
-            Gönderim sonrası teşekkür sayfasına yönlendirilirsiniz. Sorun yaşarsanız
-            <a href={`mailto:${MAIL}`} className="underline ml-1">{MAIL}</a> adresine e‑posta atabilirsiniz.
-          </p>
-        </form>
+        {/* Çalışan iletişim formu (client component) */}
+        <ClientContactForm endpoint="https://formspree.io/f/xanppven" mail={MAIL} />
       </section>
 
       {/* CTA BAR (mobil) */}
       <div className="fixed bottom-0 left-0 w-full bg-white shadow-inner border-t py-3 flex justify-around md:hidden z-50">
-        <a
-          href={`tel:${PHONE}`}
-          className="flex flex-col items-center text-indigo-600 font-semibold"
-        >
+        <a href={`tel:${PHONE}`} className="flex flex-col items-center text-indigo-600 font-semibold">
           📞 <span className="text-sm">Ara</span>
         </a>
         <a
