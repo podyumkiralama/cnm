@@ -4,15 +4,11 @@ const nextConfig = {
   async headers() {
     return [
       {
-        // /iletisim sayfası: Google Maps + Formspree uyumlu başlıklar
         source: "/iletisim",
         headers: [
-          // 3. parti iframe ve POST'lar için COEP/COOP gevşet
           { key: "Cross-Origin-Embedder-Policy", value: "unsafe-none" },
-          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+          { key: "Cross-Origin-Opener-Policy",   value: "same-origin-allow-popups" },
           { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
-
-          // Google Maps + Formspree izinleri
           {
             key: "Content-Security-Policy",
             value: [
@@ -20,23 +16,16 @@ const nextConfig = {
               "base-uri 'self'",
               "object-src 'none'",
               "frame-ancestors 'self'",
-
               // Google Maps iframe
               "frame-src https://www.google.com https://maps.google.com https://www.google.com.tr",
-
-              // Görseller
+              // Görseller (Maps)
               "img-src 'self' data: blob: https: https://maps.gstatic.com https://maps.googleapis.com https://www.google.com https://www.google.com.tr",
-
-              // Yazı tipleri ve scriptler
               "font-src 'self' data:",
               "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.googletagmanager.com https://www.google-analytics.com",
-
-              // 🔥 Formspree izinleri eklendi
+              // 🔴 Formspree + Maps API izinleri (kritik satır)
               "connect-src 'self' blob: https://formspree.io https://api.formspree.io https://maps.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://stats.g.doubleclick.net",
-
-              // <form action="https://formspree.io/...">
+              // Form HTML submit kullanırsan da sorun çıkmasın diye:
               "form-action 'self' https://formspree.io",
-
               "worker-src 'self' blob:",
               "style-src 'self' 'unsafe-inline' blob:",
               "style-src-elem 'self' 'unsafe-inline' blob:",
@@ -45,18 +34,15 @@ const nextConfig = {
           },
         ],
       },
-
-      // Diğer sayfalar için genel güvenlik başlıkları
       {
-        source:
-          "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)",
+        // diğer sayfalar – COEP/COOP yok; genel güvenlik header’ları
+        source: "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)",
         headers: [
           { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains; preload" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-
+          { key: "X-Frame-Options",           value: "SAMEORIGIN" },
+          { key: "X-Content-Type-Options",    value: "nosniff" },
+          { key: "Referrer-Policy",           value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy",        value: "camera=(), microphone=(), geolocation=()" },
           {
             key: "Content-Security-Policy",
             value: [
