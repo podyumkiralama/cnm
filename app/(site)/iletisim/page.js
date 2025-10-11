@@ -1,6 +1,5 @@
 // app/(site)/iletisim/page.jsx
 import React from "react";
-import ClientContactForm from "@/components/ClientContactForm";
 
 export const metadata = {
   title: "İletişim | Sahneva",
@@ -22,12 +21,9 @@ export default function ContactPage() {
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-br from-indigo-600 to-purple-700 text-white py-20">
         <div className="container text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-            İletişim Kurun
-          </h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">İletişim Kurun</h1>
           <p className="mt-4 text-lg opacity-90 max-w-2xl mx-auto">
-            Profesyonel ekipman kiralama ve etkinlik prodüksiyon çözümleri için
-            bizimle iletişime geçin.
+            Profesyonel ekipman kiralama ve etkinlik prodüksiyon çözümleri için bizimle iletişime geçin.
           </p>
         </div>
       </section>
@@ -73,8 +69,59 @@ export default function ContactPage() {
           />
         </div>
 
-        {/* Çalışan iletişim formu (client component) */}
-        <ClientContactForm endpoint="https://formspree.io/f/xanppven" mail={MAIL} />
+        {/* Basit HTML form (redirect ile) */}
+        <form
+          action="https://formspree.io/f/xanppven"
+          method="POST"
+          acceptCharset="UTF-8"
+          className="rounded-2xl border bg-white shadow-md p-8 space-y-5"
+        >
+          <h2 className="text-2xl font-bold text-neutral-800 mb-2">Hızlı Teklif Formu</h2>
+          <p className="text-neutral-600 text-sm mb-4">
+            Etkinlik bilgilerinizi bırakın, aynı gün dönüş yapalım.
+          </p>
+
+          <input
+            type="text"
+            name="name"
+            placeholder="Ad Soyad"
+            className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            required
+          />
+          <input
+            type="email"
+            name="email"
+            placeholder="E-posta"
+            className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            required
+          />
+          <textarea
+            name="message"
+            placeholder="Etkinlik türü, tarih, şehir, kişi sayısı..."
+            className="w-full border rounded-lg p-3 h-32 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            required
+          />
+
+          {/* Formspree yardımcı alanları */}
+          <input type="hidden" name="_subject" value="Sahneva | Yeni Hızlı Teklif" />
+          <input type="hidden" name="_redirect" value="https://sahneva.com/tesekkurler" />
+          <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
+
+          <button
+            type="submit"
+            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg transition-colors"
+          >
+            Gönder
+          </button>
+
+          <p className="text-xs text-neutral-500 mt-2">
+            Sorun yaşarsanız
+            <a href={`mailto:${MAIL}`} className="underline ml-1">
+              {MAIL}
+            </a>
+            adresine e-posta atabilirsiniz.
+          </p>
+        </form>
       </section>
 
       {/* CTA BAR (mobil) */}
