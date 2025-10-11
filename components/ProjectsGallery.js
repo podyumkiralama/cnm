@@ -4,12 +4,12 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import Image from "next/image";
 
-// Kart kapakları için hedef genişlikler (w=750 seçimlerini engeller)
+// Kart kapakları için hedef genişlikler (750w yerine 640/828/1080 seçilsin)
 const COVER_SIZES =
-  "(max-width: 640px) 240px, " +   // telefon: kart ≈320px (DPR2 -> 640w)
-  "(max-width: 768px) 360px, " +   // küçük tablet
-  "(max-width: 1024px) 420px, " +  // tablet (2 sütun)
-  "320px";                         // ≥1024px, 3 sütunda kart ≈360px
+  "(max-width: 640px) 320px, " +   // telefon -> DPR=2 ≈ 640w
+  "(max-width: 1024px) 480px, " +  // tablet (2 sütun) -> DPR=2 ≈ 960w (~1080w seçilir)
+  "414px";                         // ≥1024px, 3 sütun -> DPR=2 ≈ 828w
+
 
 // Lightbox büyük görsel
 const LIGHTBOX_SIZES = "(max-width: 1024px) 100vw, 1024px";
@@ -277,4 +277,5 @@ export default function ProjectsGallery() {
     </section>
   );
 }
+
 
