@@ -1,7 +1,9 @@
+// app/layout.jsx
 import "../styles/globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
@@ -14,9 +16,7 @@ export const metadata = {
   description:
     "Sahne, podyum, LED ekran, ses-ışık ve kurulum hizmetleri. Türkiye geneli.",
   manifest: "/site.webmanifest",
-  alternates: {
-    canonical: "https://sahneva.com",
-  },
+  alternates: { canonical: "https://sahneva.com" },
   openGraph: {
     title: "Sahneva – Etkinlik Prodüksiyon & Organizasyon",
     description:
@@ -37,21 +37,50 @@ export const metadata = {
   },
 };
 
-// app/layout.jsx
 export default function RootLayout({ children }) {
   return (
     <html lang="tr">
-      <body>
+      <head>
+        {/* Trusted Types policy — TT açıkken innerHTML vb. hatalarını engeller */}
+        <Script id="tt-policy" strategy="beforeInteractive">{`
+          (function () {
+            if (!window.trustedTypes) return;
+            try {
+              if (!trustedTypes.getPolicy('nextjs#bundler')) {
+                trustedTypes.createPolicy('nextjs#bundler', {
+                  createHTML: s => s,
+                  createScript: s => s,
+                  createScriptURL: s => s
+                });
+              }
+              if (!trustedTypes.getPolicy('default')) {
+                trustedTypes.createPolicy('default', {
+                  createHTML: s => s,
+                  createScript: s => s,
+                  createScriptURL: s => s
+                });
+              }
+            } catch (e) {}
+          })();
+        `}</Script>
+      </head>
+
+      {/* Inter fontu tüm sayfaya uygula; scroll-padding için navbar yüksekliğini hesaba kat */}
+      <body className={`${inter.className} scroll-smooth`}>
         <Navbar />
-        {/* Navbar h-16 (64px) ise: */}
+
+        {/* Navbar 64px ise mobilde 64, md'de 80 padding veriyoruz */}
         <main className="pt-16 md:pt-20">
           {children}
         </main>
+
         <Footer />
-     
+
         {/* Organization JSON-LD */}
-        <script
+        <Script
+          id="ld-org"
           type="application/ld+json"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
@@ -70,15 +99,17 @@ export default function RootLayout({ children }) {
               ],
               sameAs: [
                 "https://www.instagram.com/sahneva",
-                "https://www.youtube.com/@sahneva"
-              ]
+                "https://www.youtube.com/@sahneva",
+              ],
             }),
           }}
         />
 
         {/* LocalBusiness JSON-LD */}
-        <script
+        <Script
+          id="ld-local"
           type="application/ld+json"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
@@ -99,8 +130,10 @@ export default function RootLayout({ children }) {
         />
 
         {/* FAQPage JSON-LD */}
-        <script
+        <Script
+          id="ld-faq"
           type="application/ld+json"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
@@ -111,7 +144,8 @@ export default function RootLayout({ children }) {
                   name: "Podyum kurulumu ne kadar sürer?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Podyum kurulumu, ölçülere ve zemin koşullarına göre değişmekle birlikte genellikle 1–3 saat arasında tamamlanır. Teknik ekibimiz güvenli ve hızlı montaj yapar.",
+                    text:
+                      "Podyum kurulumu, ölçülere ve zemin koşullarına göre değişmekle birlikte genellikle 1–3 saat arasında tamamlanır. Teknik ekibimiz güvenli ve hızlı montaj yapar.",
                   },
                 },
                 {
@@ -119,7 +153,8 @@ export default function RootLayout({ children }) {
                   name: "LED ekranlar dış mekanda kullanılabilir mi?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Evet, IP65 korumalı LED ekranlarımız yağmur ve güneş ışığına karşı dayanıklıdır. Açık hava konserleri, mitingler ve festivaller için güvenle kullanılabilir.",
+                    text:
+                      "Evet, IP65 korumalı LED ekranlarımız yağmur ve güneş ışığına karşı dayanıklıdır. Açık hava konserleri, mitingler ve festivaller için güvenle kullanılabilir.",
                   },
                 },
                 {
@@ -127,7 +162,8 @@ export default function RootLayout({ children }) {
                   name: "Ses ve ışık sistemlerinde teknik ekip sağlıyor musunuz?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Evet, profesyonel ses ve ışık sistemleri kiralama hizmetimizde her zaman teknik ekip desteği sunuyoruz. Kurulum, canlı yönetim ve etkinlik boyunca anlık destek dahildir.",
+                    text:
+                      "Evet, profesyonel ses ve ışık sistemleri kiralama hizmetimizde her zaman teknik ekip desteği sunuyoruz. Kurulum, canlı yönetim ve etkinlik boyunca anlık destek dahildir.",
                   },
                 },
                 {
@@ -135,7 +171,8 @@ export default function RootLayout({ children }) {
                   name: "Çadır kiralamada kurulum ve söküm hizmeti dahil mi?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Evet, çadır kiralama hizmetimizde kurulum ve söküm hizmeti fiyata dahildir. Ayrıca zemin kaplama, güvenlik önlemleri ve yan aksesuarlar da talebe göre eklenebilir.",
+                    text:
+                      "Evet, çadır kiralama hizmetimizde kurulum ve söküm hizmeti fiyata dahildir. Ayrıca zemin kaplama, güvenlik önlemleri ve yan aksesuarlar da talebe göre eklenebilir.",
                   },
                 },
               ],
