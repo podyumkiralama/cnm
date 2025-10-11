@@ -37,14 +37,18 @@ export const metadata = {
   },
 };
 
+// app/layout.jsx
 export default function RootLayout({ children }) {
   return (
     <html lang="tr">
-      <body className={inter.className}>
+      <body>
         <Navbar />
-        {children}
+        {/* Navbar h-16 (64px) ise: */}
+        <main className="pt-16 md:pt-20">
+          {children}
+        </main>
         <Footer />
-
+     
         {/* Organization JSON-LD */}
         <script
           type="application/ld+json"
