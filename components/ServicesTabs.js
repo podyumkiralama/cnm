@@ -9,13 +9,13 @@ export default function ServicesTabs() {
   const [active, setActive] = useState(0);
   const baseId = useId();
 
-  // Görsel hedef boyutları (PageSpeed için optimize)
+  // Görsel hedef boyutları: kartlar md'de 2 sütun (~50vw), üst breakpoint'lerde fixed genişlik.
   const IMG_SIZES =
-    "(min-width:1536px) 640px, " +  // 2xl container yarısı
-    "(min-width:1280px) 560px, " +  // xl container yarısı
-    "(min-width:1024px) 480px, " +  // lg container yarısı
-    "(min-width:768px) 50vw, " +    // md: iki kolon
-    "100vw";                        // sm: tek kolon
+    "(min-width:1536px) 640px, " + // 2xl
+    "(min-width:1280px) 560px, " + // xl
+    "(min-width:1024px) 480px, " + // lg
+    "(min-width:768px) 50vw, " +   // md: iki kolon
+    "92vw";                        // sm: tek kolon (container padding payı)
 
   return (
     <section className="container py-10 md:py-14">
@@ -67,11 +67,12 @@ export default function ServicesTabs() {
                 <div className="relative h-52 w-full md:h-72 rounded-xl overflow-hidden">
                   <Image
                     src={s.img}
-                    alt={`${s.title} – hizmet görseli`}
+                    alt={`${s.title} hizmeti görseli`}
                     fill
                     sizes={IMG_SIZES}
+                    quality={60}                 // byte tasarrufu
                     className="object-cover"
-                    priority={i === 0}
+                    priority={i === 0}           // ilk sekme hızlı gelsin
                     fetchPriority={i === 0 ? "high" : "auto"}
                     loading={i === 0 ? "eager" : "lazy"}
                   />
