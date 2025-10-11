@@ -92,7 +92,7 @@ export default function ContactPage() {
 
         {/* Çalışan iletişim formu */}
         <form
-          action="https://formspree.io/f/XXXXXXXX" // <- Formspree form ID'n ile DEĞİŞTİR
+          action="https://formspree.io/f/xanppven"
           method="POST"
           accept-charset="UTF-8"
           className="rounded-2xl border bg-white shadow-md p-8 space-y-5"
