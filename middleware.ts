@@ -9,7 +9,7 @@ const baseCsp = [
   "frame-src https://www.google.com https://maps.google.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.googletagmanager.com https://www.google-analytics.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.google.com https://maps.google.com https://www.googletagmanager.com https://www.google-analytics.com",
   "connect-src 'self' blob: https://www.google-analytics.com https://region1.google-analytics.com https://stats.g.doubleclick.net",
   "worker-src 'self' blob:",
   "style-src 'self' 'unsafe-inline' blob:",
