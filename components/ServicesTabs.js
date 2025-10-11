@@ -1,3 +1,4 @@
+// components/ServicesTabs.js
 "use client";
 
 import { useState, useId } from "react";
@@ -9,14 +10,11 @@ export default function ServicesTabs() {
   const [active, setActive] = useState(0);
   const baseId = useId();
 
-  // Görsel hedef boyutları – PSI için optimize
-  // Mobil: 100vw (≈360–414px), md: 48vw, lg+: ~36–40vw
+  // Telefonlarda 320px hedef (DPR=2 -> 640w), tablet/masaüstünde makul değerler
   const IMG_SIZES =
-    "(max-width: 640px) 100vw, " +   // sm
-    "(max-width: 768px) 92vw, " +    // md altı
-    "(max-width: 1024px) 48vw, " +   // md: 2 kolon
-    "(max-width: 1280px) 40vw, " +   // lg
-    "36vw";                          // xl+
+    "(max-width: 640px) 320px, " +   // phone -> 640w
+    "(max-width: 1024px) 480px, " +  // tablet (iki kolon) -> ~960/1080w
+    "414px";                         // ≥1024px (üç kolon) -> 828w
 
   return (
     <section className="container py-10 md:py-14">
@@ -73,6 +71,7 @@ export default function ServicesTabs() {
                     priority={i === 0}
                     fetchPriority={i === 0 ? "high" : "auto"}
                     loading={i === 0 ? "eager" : "lazy"}
+                    quality={70}             // q=70 (varsayılan 75)
                   />
                 </div>
 
