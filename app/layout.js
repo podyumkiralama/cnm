@@ -34,9 +34,10 @@ export const metadata = {
       "Sahne, podyum, LED ekran, ses-ışık ve kurulum hizmetleri. Türkiye geneli.",
     images: ["/img/og.jpg"],
     creator: "@sahneva",
-    },
-};
-
+  },
+  // Google Search Console doğrulaması
+  verification: {
+    google: "H9p1RO-W1U3JDTjp0mM32blFkYABaTHNFnxVKKFfo08",
   },
 };
 
