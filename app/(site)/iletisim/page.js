@@ -1,6 +1,6 @@
-'use client';
-// app/iletisim/page.jsx
+// app/(site)/iletisim/page.jsx
 import React from "react";
+import ClientContactForm from "@/components/ClientContactForm";
 
 export const metadata = {
   title: "İletişim | Sahneva",
@@ -41,7 +41,6 @@ export default function ContactPage() {
           href={`tel:${PHONE}`}
           color="bg-indigo-600 hover:bg-indigo-700"
         />
-
         <ContactCard
           icon="💬"
           title="WhatsApp"
@@ -49,10 +48,9 @@ export default function ContactPage() {
           href={WHATSAPP_URL}
           color="bg-green-600 hover:bg-green-700"
         />
-
         <ContactCard
           icon="✉️"
-          title="E‑posta"
+          title="E-posta"
           info="info@sahneva.com"
           href={`mailto:${MAIL}`}
           color="bg-neutral-800 hover:bg-black"
@@ -72,19 +70,16 @@ export default function ContactPage() {
             allowFullScreen=""
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
+          />
         </div>
 
-        {/* Çalışan iletişim formu */}
+        {/* Çalışan iletişim formu (client component) */}
         <ClientContactForm endpoint="https://formspree.io/f/xanppven" mail={MAIL} />
       </section>
 
       {/* CTA BAR (mobil) */}
       <div className="fixed bottom-0 left-0 w-full bg-white shadow-inner border-t py-3 flex justify-around md:hidden z-50">
-        <a
-          href={`tel:${PHONE}`}
-          className="flex flex-col items-center text-indigo-600 font-semibold"
-        >
+        <a href={`tel:${PHONE}`} className="flex flex-col items-center text-indigo-600 font-semibold">
           📞 <span className="text-sm">Ara</span>
         </a>
         <a
@@ -124,101 +119,5 @@ function ContactCard({ icon, title, info, href, color }) {
         İletişime Geç
       </a>
     </div>
-  );
-}
-
-// İstemci tarafı form bileşeni — yönlendirme yok, ekranda başarı mesajı
-function ClientContactForm({ endpoint, mail }) {
-  'use client';
-  const [status, setStatus] = React.useState('idle'); // idle | loading | success | error
-  const [errorMsg, setErrorMsg] = React.useState('');
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setStatus('loading');
-    setErrorMsg('');
-    const form = e.currentTarget;
-    const data = new FormData(form);
-
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data,
-      });
-      if (res.ok) {
-        setStatus('success');
-        form.reset();
-      } else {
-        const json = await res.json().catch(() => ({}));
-        setStatus('error');
-        setErrorMsg(json?.error || 'Gönderim başarısız oldu. Lütfen tekrar deneyin.');
-      }
-    } catch (err) {
-      setStatus('error');
-      setErrorMsg('Ağ bağlantısında sorun oluştu. Daha sonra tekrar deneyin.');
-    }
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border bg-white shadow-md p-8 space-y-5">
-      <h2 className="text-2xl font-bold text-neutral-800 mb-2">Hızlı Teklif Formu</h2>
-      <p className="text-neutral-600 text-sm mb-4">
-        Etkinlik bilgilerinizi bırakın, aynı gün dönüş yapalım.
-      </p>
-
-      <input
-        type="text"
-        name="name"
-        placeholder="Ad Soyad"
-        className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        required
-      />
-      <input
-        type="email"
-        name="email"
-        placeholder="E-posta"
-        className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        required
-      />
-      <textarea
-        name="message"
-        placeholder="Etkinlik türü, tarih, şehir, kişi sayısı..."
-        className="w-full border rounded-lg p-3 h-32 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        required
-      ></textarea>
-
-      {/* Formspree yardımcı alanları (konu + spam koruma) */}
-      <input type="hidden" name="_subject" value="Sahneva | Yeni Hızlı Teklif" />
-      <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
-
-      <button
-        type="submit"
-        disabled={status === 'loading'}
-        className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-70 text-white font-semibold py-3 rounded-lg transition-colors"
-      >
-        {status === 'loading' ? 'Gönderiliyor…' : 'Gönder'}
-      </button>
-
-      {/* Başarı / hata durum mesajları */}
-      <div className="min-h-6" aria-live="polite">
-        {status === 'success' && (
-          <p className="mt-2 text-sm font-medium text-green-700 bg-green-50 border border-green-200 rounded-lg p-3">
-            ✅ Başarıyla gönderildi. Teşekkürler! En kısa sürede dönüş yapacağız.
-          </p>
-        )}
-        {status === 'error' && (
-          <p className="mt-2 text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">
-            ❌ {errorMsg}
-          </p>
-        )}
-      </div>
-
-      <p className="text-xs text-neutral-500 mt-2">
-        Sorun yaşarsanız
-        <a href={`mailto:${mail}`} className="underline ml-1">{mail}</a>
-        adresine e‑posta atabilirsiniz.
-      </p>
-    </form>
   );
 }
