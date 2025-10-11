@@ -1,12 +1,14 @@
 // middleware.ts
 import { NextResponse, type NextRequest } from 'next/server'
 
-// Ortak CSP (sıkı)
+// Ortak CSP (tüm sayfalar)
 const baseCsp = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'self'",
+  // --- EKLENDİ: genel frame izinleri (Maps embed başka sayfada da kullanılabilir)
+  "frame-src https://www.google.com https://maps.google.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.googletagmanager.com https://www.google-analytics.com",
@@ -17,20 +19,21 @@ const baseCsp = [
   "style-src-attr 'unsafe-inline'",
 ].join('; ')
 
-// /iletisim için: Google Maps gömmeye izin veren CSP
+// /iletisim için (Maps + Formspree için genişletilmiş)
 const mapsCsp = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'self'",
-  // Maps görselleri & kaynakları
+  // Görseller (Maps görselleri)
   "img-src 'self' data: blob: https: https://maps.gstatic.com https://maps.googleapis.com https://www.google.com",
   "font-src 'self' data:",
-  // İframe izinleri (kritik satır)
+  // --- KRİTİK: iframe izinleri
   "frame-src https://www.google.com https://maps.google.com",
-  // Harita iframe’i genelde script istemez; yine de güvenli tarafta kalalım:
+  // Script zorunlu değil ama GA varsa kalsın
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.googletagmanager.com https://www.google-analytics.com",
-  "connect-src 'self' blob: https://www.google-analytics.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://maps.googleapis.com",
+  // --- EKLENDİ: Formspree ve Maps API çağrıları
+  "connect-src 'self' blob: https://www.google-analytics.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://maps.googleapis.com https://formspree.io https://api.formspree.io",
   "worker-src 'self' blob:",
   "style-src 'self' 'unsafe-inline' blob:",
   "style-src-elem 'self' 'unsafe-inline' blob:",
@@ -41,7 +44,7 @@ export function middleware(req: NextRequest) {
   const res = NextResponse.next()
   const isIletisim = req.nextUrl.pathname.startsWith('/iletisim')
 
-  // Güvenlik başlıkları (ortak)
+  // Ortak güvenlik başlıkları
   res.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload')
   res.headers.set('X-Frame-Options', 'SAMEORIGIN')
   res.headers.set('X-Content-Type-Options', 'nosniff')
@@ -52,12 +55,11 @@ export function middleware(req: NextRequest) {
   res.headers.set('X-DNS-Prefetch-Control', 'on')
 
   if (isIletisim) {
-    // /iletisim: Maps için CSP + COEP'i kaldır
+    // /iletisim: genişletilmiş CSP + COEP kapalı
     res.headers.set('Content-Security-Policy', mapsCsp)
-    // COEP kaldırılmazsa üçüncü parti iframe çalışmaz
-    res.headers.delete('Cross-Origin-Embedder-Policy') // veya: res.headers.set('Cross-Origin-Embedder-Policy','unsafe-none')
+    res.headers.delete('Cross-Origin-Embedder-Policy')
   } else {
-    // Diğer sayfalar: sıkı CSP + COEP
+    // Diğer sayfalar: sıkı CSP + COEP açık
     res.headers.set('Content-Security-Policy', baseCsp)
     res.headers.set('Cross-Origin-Embedder-Policy', 'require-corp')
   }
