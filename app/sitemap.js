@@ -20,7 +20,10 @@ export default function sitemap() {
     "/sss",
   ];
 
-
+  // Gerekirse slug düzeltmeleri (alias → canonical)
+  const CANONICALS = {
+    // başka eşlemeler gerekiyorsa buraya ekle
+  };
 
   // Servisleri kısa URL olarak üret ("/slug")
   const serviceShortPaths =
