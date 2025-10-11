@@ -6,10 +6,10 @@ import Image from "next/image";
 
 // Kart kapakları için hedef genişlikler (w=750 seçimlerini engeller)
 const COVER_SIZES =
-  "(max-width: 640px) 320px, " +   // telefon: kart ≈320px (DPR2 -> 640w)
-  "(max-width: 768px) 416px, " +   // küçük tablet
-  "(max-width: 1024px) 480px, " +  // tablet (2 sütun)
-  "360px";                         // ≥1024px, 3 sütunda kart ≈360px
+  "(max-width: 640px) 240px, " +   // telefon: kart ≈320px (DPR2 -> 640w)
+  "(max-width: 768px) 360px, " +   // küçük tablet
+  "(max-width: 1024px) 420px, " +  // tablet (2 sütun)
+  "320px";                         // ≥1024px, 3 sütunda kart ≈360px
 
 // Lightbox büyük görsel
 const LIGHTBOX_SIZES = "(max-width: 1024px) 100vw, 1024px";
@@ -197,7 +197,7 @@ export default function ProjectsGallery() {
                   fill
                   className="object-cover group-hover:scale-105 transition-transform"
                   sizes={COVER_SIZES}
-                  quality={72}
+                  quality={60}
                   decoding="async"
                   fetchPriority="low"
                   loading="lazy"
@@ -277,3 +277,4 @@ export default function ProjectsGallery() {
     </section>
   );
 }
+
