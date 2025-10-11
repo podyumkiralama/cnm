@@ -15,6 +15,7 @@ export default function HomePage() {
           fill
           priority
           fetchPriority="high"
+          loading="eager"
           sizes="100vw"
           className="object-cover"
         />
