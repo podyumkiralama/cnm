@@ -1,157 +1,158 @@
-// app/iletisim/page.jsx
-import Link from "next/link";
+// app/(site)/page.js
+import Image from "next/image";
+import ServicesTabs from "../../components/ServicesTabs";
+import ProjectsGallery from "../../components/ProjectsGallery";
+import CorporateEvents from "../../components/CorporateEvents";
 
-export const metadata = {
-  title: "İletişim | Sahneva",
-  description:
-    "Sahne, podyum, LED ekran, ses ve ışık sistemleri için bize hemen ulaşın. Hızlı teklif, modern iletişim formu ve konum bilgileri burada.",
-  alternates: { canonical: "/iletisim" },
-};
-
-const PHONE = "+905453048671";
-const MAIL = "info@sahneva.com";
-const WHATSAPP_URL = `https://wa.me/${PHONE.replace("+", "")}?text=${encodeURIComponent(
-  "Merhaba, etkinlik hakkında bilgi almak istiyorum."
-)}`;
-const MAPS_URL = "https://maps.app.goo.gl/3ZG46zKe7w9nKPa79?g_st=aç";
-
-export default function ContactPage() {
+export default function HomePage() {
   return (
-    <>
+    <main>
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-indigo-600 to-purple-700 text-white py-20">
-        <div className="container text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-            İletişim Kurun
+      <div className="full-bleed relative">
+        <Image
+          src="/img/hero-bg.webp"
+          alt="Sahneva etkinlik prodüksiyon sahnesi: ses ve ışık ekipmanlarıyla kurulu sahne"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
+
+        <div className="relative z-10 container py-20 md:py-32 text-center">
+          {/* H1 */}
+          <h1 className="text-white text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">
+            Etkinlik Prodüksiyon &amp; Ekipman Kiralama
           </h1>
-          <p className="mt-4 text-lg opacity-90 max-w-2xl mx-auto">
-            Profesyonel ekipman kiralama ve etkinlik prodüksiyon çözümleri için
-            bizimle iletişime geçin.
-          </p>
-        </div>
-      </section>
 
-      {/* İLETİŞİM BLOKLARI */}
-      <section className="container grid gap-8 py-16 md:grid-cols-3">
-        <ContactCard
-          icon="📞"
-          title="Telefon"
-          info="+90 545 304 86 71"
-          href={`tel:${PHONE}`}
-          color="bg-indigo-600 hover:bg-indigo-700"
-        />
-
-        <ContactCard
-          icon="💬"
-          title="WhatsApp"
-          info="Hızlı mesaj gönderin"
-          href={WHATSAPP_URL}
-          color="bg-green-600 hover:bg-green-700"
-        />
-
-        <ContactCard
-          icon="✉️"
-          title="E‑posta"
-          info="info@sahneva.com"
-          href={`mailto:${MAIL}`}
-          color="bg-neutral-800 hover:bg-black"
-        />
-      </section>
-
-      {/* HARİTA ve FORM */}
-      <section className="container grid gap-10 pb-20 md:grid-cols-2">
-        {/* Harita kutusu */}
-        <div className="rounded-2xl overflow-hidden border bg-white shadow-md">
-          <iframe
-            title="Sahneva Konumu"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3006.7561988118778!2d28.97663777518891!3d41.096173214009376!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab7eef124ac6d%3A0x27d8390d39336498!2sSahneva%20Organizasyon!5e0!3m2!1str!2str!4v1760186819441!5m2!1str!2str"
-            width="100%"
-            height="380"
-            style={{ border: 0 }}
-            allowFullScreen=""
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
-
-        {/* Basit iletişim formu */}
-        <form className="rounded-2xl border bg-white shadow-md p-8 space-y-5">
-          <h2 className="text-2xl font-bold text-neutral-800 mb-2">
-            Hızlı Teklif Formu
-          </h2>
-          <p className="text-neutral-600 text-sm mb-4">
-            Etkinlik bilgilerinizi bırakın, aynı gün dönüş yapalım.
+          <p className="text-white/95 text-lg md:text-xl mb-8">
+            Türkiye genelinde sahne, podyum, LED ekran, ses-ışık ve kurulum
+            hizmetleri. Hızlı teslim, uygun fiyat.
           </p>
 
-          <input
-            type="text"
-            placeholder="Ad Soyad"
-            className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            required
-          />
-          <input
-            type="email"
-            placeholder="E-posta"
-            className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-          <textarea
-            placeholder="Etkinlik türü, tarih, şehir, kişi sayısı..."
-            className="w-full border rounded-lg p-3 h-32 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            required
-          ></textarea>
+          {/* CTA */}
+          <div className="flex justify-center gap-4">
+            <a
+              href="tel:+905453048671"
+              className="px-6 py-3 rounded-lg bg-[#6d28d9] text-white font-semibold hover:bg-[#5b21b6] transition"
+            >
+              Hemen Ara
+            </a>
+            <a
+              href="https://wa.me/905453048671?text=Merhaba%2C+teklif+almak+istiyorum."
+              rel="noopener"
+              className="px-6 py-3 rounded-lg bg-[#15803d] text-white font-semibold hover:bg-[#166534] transition"
+            >
+              WhatsApp Teklif
+            </a>
+          </div>
 
-          <button
-            type="submit"
-            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg transition-colors"
-          >
-            Gönder
-          </button>
-        </form>
-      </section>
+          {/* ROZETLER */}
+          <ul className="mt-6 grid max-w-3xl mx-auto grid-cols-1 sm:grid-cols-3 gap-3">
+            <li className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white border border-white/20 backdrop-blur">
+              <span>⭐</span>
+              <span>4.9 Müşteri Memnuniyeti</span>
+            </li>
+            <li className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white border border-white/20 backdrop-blur">
+              <span>🔧</span>
+              <span>Aynı Gün Kurulum</span>
+            </li>
+            <li className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white border border-white/20 backdrop-blur">
+              <span>👷</span>
+              <span>Profesyonel Teknik Ekip</span>
+            </li>
+          </ul>
 
-      {/* CTA BAR (mobil) */}
-      <div className="fixed bottom-0 left-0 w-full bg-white shadow-inner border-t py-3 flex justify-around md:hidden z-50">
-        <a
-          href={`tel:${PHONE}`}
-          className="flex flex-col items-center text-indigo-600 font-semibold"
-        >
-          📞 <span className="text-sm">Ara</span>
-        </a>
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex flex-col items-center text-green-600 font-semibold"
-        >
-          💬 <span className="text-sm">WhatsApp</span>
-        </a>
-        <a
-          href={MAPS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex flex-col items-center text-indigo-600 font-semibold"
-        >
-          📍 <span className="text-sm">Konum</span>
-        </a>
+          {/* ÜCRETSİZ DANIŞMANLIK – H2 */}
+          <div className="mt-10 text-center">
+            <div className="text-5xl mb-3">🎧</div>
+            <h2 className="text-white text-2xl md:text-3xl font-semibold mb-2">
+              Organizasyonunuz için Ücretsiz Danışmanlık
+            </h2>
+            <p className="text-white/90 max-w-3xl mx-auto">
+              Etkinliğiniz için en doğru sahne, podyum, ses-ışık ve ekran çözümlerini
+              ücretsiz danışmanlık hizmetimizle öğrenin.
+            </p>
+          </div>
+        </div>
       </div>
-    </>
-  );
-}
 
-function ContactCard({ icon, title, info, href, color }) {
-  return (
-    <div className="rounded-2xl border bg-white shadow-sm p-6 text-center flex flex-col items-center">
-      <div className="text-3xl mb-3">{icon}</div>
-      <h3 className="text-lg font-semibold text-neutral-800">{title}</h3>
-      <p className="text-neutral-600 mb-4">{info}</p>
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`inline-flex items-center justify-center ${color} text-white font-semibold px-5 py-2 rounded-full shadow transition-all`}
-      >
-        İletişime Geç
-      </a>
-    </div>
+      {/* HİZMETLER – H2 içerir (bileşen) */}
+      <ServicesTabs />
+
+      {/* GALERİ – H2 içerir (bileşen) */}
+      <ProjectsGallery />
+
+      {/* NEDEN BİZ – H2 + H3 kartlar */}
+      <section className="container py-16">
+        <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">
+          Bizi Neden Tercih Etmelisiniz?
+        </h2>
+
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {[
+            ["⭐", "Yüksek Müşteri Memnuniyeti", "Her organizasyonda ortalama %100’e yakın müşteri memnuniyeti sağlıyoruz."],
+            ["⚡", "Hızlı ve Profesyonel Kurulum", "Aynı gün içinde sahne, podyum ve ekipmanlarınızı anahtar teslim kuruyoruz."],
+            ["🎤", "Güncel ve Güçlü Ekipmanlar", "LED ekran, ses-ışık sistemleri, çadır ve podyum çözümlerinde en yeni teknolojiler."],
+            ["👷", "Deneyimli Teknik Ekip", "Güvenli, planlı ve sorunsuz kurulum için profesyonel ekibimiz her zaman yanınızda."],
+            ["💰", "Uygun Fiyat Garantisi", "Türkiye genelinde en rekabetçi fiyatlarla kaliteli hizmet sunuyoruz."],
+            ["🚚", "Türkiye Geneli Hizmet", "İstanbul’dan Adana’ya, Türkiye’nin her yerinde etkinlik kurulumu yapıyoruz."]
+          ].map(([icon, title, desc], i) => (
+            <div key={i} className="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+              <span className="text-3xl">{icon}</span>
+              <h3 className="font-semibold text-lg mt-2 mb-1">{title}</h3>
+              <p className="text-sm text-neutral-600">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* KURUMSAL ETKİNLİKLER – H2 içerir (bileşen) */}
+      <CorporateEvents />
+
+      {/* SSS – H2 + details */}
+      <section className="container py-14 md:py-20">
+        <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">
+          Sık Sorulan Sorular
+        </h2>
+
+        <div className="space-y-4 max-w-3xl mx-auto">
+          {[
+            ["Podyum kurulumu ne kadar sürer?", "Podyum kurulumu, ölçülere ve zemin koşullarına göre değişmekle birlikte genellikle 1–3 saat arasında tamamlanır. Teknik ekibimiz güvenli ve hızlı montaj yapar."],
+            ["LED ekranlar dış mekanda kullanılabilir mi?", "Evet, IP65 korumalı LED ekranlarımız yağmur ve güneş ışığına karşı dayanıklıdır. Açık hava konserleri, mitingler ve festivaller için güvenle kullanılabilir."],
+            ["Ses ve ışık sistemlerinde teknik ekip sağlıyor musunuz?", "Evet, profesyonel ses ve ışık sistemleri kiralama hizmetimizde her zaman teknik ekip desteği sunuyoruz. Kurulum, canlı yönetim ve etkinlik boyunca anlık destek dahildir."],
+            ["Çadır kiralamada kurulum ve söküm hizmeti dahil mi?", "Evet, çadır kiralama hizmetimizde kurulum ve söküm hizmeti fiyata dahildir. Ayrıca zemin kaplama, güvenlik önlemleri ve yan aksesuarlar da talebe göre eklenebilir."]
+          ].map(([q, a], i) => (
+            <details key={i} className="group border rounded-lg p-4 [&>summary::-webkit-details-marker]:hidden">
+              <summary className="flex justify-between items-center cursor-pointer">
+                <span className="font-semibold">{q}</span>
+                <svg
+                  className="ml-2 h-5 w-5 shrink-0 text-neutral-800 transition-transform group-open:rotate-90"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 5l8 7-8 7" />
+                </svg>
+              </summary>
+              <p className="mt-2 text-neutral-600">{a}</p>
+            </details>
+          ))}
+        </div>
+
+        <div className="text-center mt-8">
+          <a
+            href="/sss"
+            className="inline-block px-6 py-3 bg-[#6d28d9] text-white font-semibold rounded-lg shadow hover:bg-[#5b21b6] transition"
+          >
+            Tüm Soruları Gör
+          </a>
+        </div>
+      </section>
+    </main>
   );
 }
