@@ -4,174 +4,154 @@ import Link from "next/link";
 export const metadata = {
   title: "İletişim | Sahneva",
   description:
-    "Sahne, podyum, LED ekran ve ses-ışık için hızlı teklif ve destek. Telefon, WhatsApp ve e‑posta ile bize ulaşın.",
+    "Sahne, podyum, LED ekran, ses ve ışık sistemleri için bize hemen ulaşın. Hızlı teklif, modern iletişim formu ve konum bilgileri burada.",
   alternates: { canonical: "/iletisim" },
 };
 
-const PHONE_DISPLAY = "+90 545 304 86 71";
-const PHONE_TEL = "+905453048671";
+const PHONE = "+905453048671";
 const MAIL = "info@sahneva.com";
-const WHATSAPP_TEXT =
-  "Merhaba, etkinlik için teklif almak istiyorum.\nTarih: \nŞehir: \nKişi sayısı: \nHizmetler: ";
-const WA_URL = `https://wa.me/${PHONE_TEL.replace("+", "")}?text=${encodeURIComponent(
-  WHATSAPP_TEXT
+const WHATSAPP_URL = `https://wa.me/${PHONE.replace("+", "")}?text=${encodeURIComponent(
+  "Merhaba, etkinlik hakkında bilgi almak istiyorum."
 )}`;
 const MAPS_URL = "https://maps.app.goo.gl/3ZG46zKe7w9nKPa79?g_st=aç";
 
 export default function ContactPage() {
   return (
     <>
-      <section className="container py-12 md:py-16">
-        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">İletişim</h1>
-        <p className="mt-3 text-neutral-600 max-w-2xl">
-          Türkiye geneli kurulumla sahne–podyum, LED ekran ve ses–ışık çözümleri. Ekibimiz
-          aynı gün içinde size dönüş yapar.
-        </p>
-      </section>
-
-      <section className="container pb-16 grid gap-8 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-1">
-          <ContactCard
-            title="Telefon"
-            desc="Hemen arayın; ihtiyacınızı birlikte netleştirelim."
-          >
-            <a
-              href={`tel:${PHONE_TEL}`}
-              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 font-semibold text-white shadow-sm hover:opacity-95"
-            >
-              <span aria-hidden>📞</span> {PHONE_DISPLAY}
-            </a>
-          </ContactCard>
-
-          <ContactCard
-            title="WhatsApp"
-            desc="Teklif, plan ve görselleri hızlıca paylaşın."
-          >
-            <a
-              href={WA_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-green-600 px-4 py-2 font-semibold text-white shadow-sm hover:bg-green-700"
-            >
-              <span aria-hidden>💬</span> WhatsApp’tan Yaz
-            </a>
-          </ContactCard>
-
-          <ContactCard title="E‑posta" desc="Teknik çizim ve listeleri gönderebilirsiniz.">
-            <a
-              href={`mailto:${MAIL}?subject=Sahneva%20Teklif%20Talebi&body=${encodeURIComponent(
-                WHATSAPP_TEXT
-              )}`}
-              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-neutral-800 px-4 py-2 font-semibold text-white shadow-sm hover:bg-black"
-            >
-              <span aria-hidden>✉️</span> {MAIL}
-            </a>
-          </ContactCard>
-
-          <ContactCard title="Adres" desc="İstanbul / Türkiye (mobil kurulum)">
-            <a
-              href={MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 font-semibold text-white shadow-sm hover:bg-indigo-700"
-            >
-              <span aria-hidden>📍</span> Haritada Aç
-            </a>
-          </ContactCard>
-
-          <ContactCard title="Çalışma Saatleri" desc="Hafta içi 09:00–19:00 / Hafta sonu etkinlik görevi">
-            <ul className="mt-3 grid gap-1 text-sm text-neutral-600">
-              <li>
-                <span className="inline-block w-28 text-neutral-700">Hafta içi</span>
-                <span>09:00 – 19:00</span>
-              </li>
-              <li>
-                <span className="inline-block w-28 text-neutral-700">Hafta sonu</span>
-                <span>Görev/kurulum</span>
-              </li>
-            </ul>
-          </ContactCard>
-        </div>
-
-        <div className="lg:col-span-2 space-y-6">
-          <div className="rounded-2xl border bg-white shadow-sm overflow-hidden">
-            <div className="p-5 flex items-start justify-between gap-4">
-              <div>
-                <h2 className="text-lg font-semibold">Konum</h2>
-                <p className="text-neutral-600">Rotayı Google Haritalar’dan alın.</p>
-              </div>
-              <a
-                href={MAPS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 font-semibold text-white shadow-sm hover:bg-indigo-700"
-              >
-                Haritada Aç
-              </a>
-            </div>
-            <div className="h-64 bg-gradient-to-br from-neutral-200 to-neutral-300 flex items-center justify-center text-neutral-600">
-              Harita önizleme – gizliliğiniz için gömülü değil
-            </div>
-          </div>
-
-          <div className="rounded-2xl border bg-white shadow-sm p-5">
-            <h2 className="text-lg font-semibold">Hızlı Teklif</h2>
-            <p className="text-neutral-600">
-              Etkinlik tarihi, şehir, kişi sayısı ve ihtiyaç duyduğunuz hizmetleri yazın.
-              Aşağıdaki kısayollardan gönderebilirsiniz.
-            </p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <a
-                href={`mailto:${MAIL}?subject=Sahneva%20Hızlı%20Teklif&body=${encodeURIComponent(
-                  WHATSAPP_TEXT
-                )}`}
-                className="inline-flex items-center justify-center rounded-xl border px-4 py-3 font-medium hover:bg-neutral-50"
-              >
-                ✉️ E‑posta ile Gönder
-              </a>
-              <a
-                href={WA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-xl bg-green-600 px-4 py-3 font-semibold text-white hover:bg-green-700"
-              >
-                💬 WhatsApp ile Gönder
-              </a>
-            </div>
-          </div>
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-indigo-600 to-purple-700 text-white py-20">
+        <div className="container text-center">
+          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">
+            İletişim Kurun
+          </h1>
+          <p className="mt-4 text-lg opacity-90 max-w-2xl mx-auto">
+            Profesyonel ekipman kiralama ve etkinlik prodüksiyon çözümleri için
+            bizimle iletişime geçin.
+          </p>
         </div>
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            name: "Sahneva",
-            url: "https://sahneva.com/iletisim",
-            telephone: PHONE_DISPLAY,
-            email: MAIL,
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "İstanbul",
-              addressCountry: "TR",
-            },
-            areaServed: "TR",
-            sameAs: [MAPS_URL, `https://wa.me/${PHONE_TEL.replace("+", "")}`],
-          }),
-        }}
-      />
+      {/* İLETİŞİM BLOKLARI */}
+      <section className="container grid gap-8 py-16 md:grid-cols-3">
+        <ContactCard
+          icon="📞"
+          title="Telefon"
+          info="+90 545 304 86 71"
+          href={`tel:${PHONE}`}
+          color="bg-indigo-600 hover:bg-indigo-700"
+        />
+
+        <ContactCard
+          icon="💬"
+          title="WhatsApp"
+          info="Hızlı mesaj gönderin"
+          href={WHATSAPP_URL}
+          color="bg-green-600 hover:bg-green-700"
+        />
+
+        <ContactCard
+          icon="✉️"
+          title="E‑posta"
+          info="info@sahneva.com"
+          href={`mailto:${MAIL}`}
+          color="bg-neutral-800 hover:bg-black"
+        />
+      </section>
+
+      {/* HARİTA ve FORM */}
+      <section className="container grid gap-10 pb-20 md:grid-cols-2">
+        {/* Harita kutusu */}
+        <div className="rounded-2xl overflow-hidden border bg-white shadow-md">
+          <iframe
+            title="Sahneva Konumu"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12047.739644848205!2d28.978358!3d41.008238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab9cc0b1c0c5d%3A0x6a6b9f98f847df!2sIstanbul!5e0!3m2!1str!2str!4v00000000000"
+            width="100%"
+            height="380"
+            style={{ border: 0 }}
+            allowFullScreen=""
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        {/* Basit iletişim formu */}
+        <form className="rounded-2xl border bg-white shadow-md p-8 space-y-5">
+          <h2 className="text-2xl font-bold text-neutral-800 mb-2">
+            Hızlı Teklif Formu
+          </h2>
+          <p className="text-neutral-600 text-sm mb-4">
+            Etkinlik bilgilerinizi bırakın, aynı gün dönüş yapalım.
+          </p>
+
+          <input
+            type="text"
+            placeholder="Ad Soyad"
+            className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            required
+          />
+          <input
+            type="email"
+            placeholder="E-posta"
+            className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <textarea
+            placeholder="Etkinlik türü, tarih, şehir, kişi sayısı..."
+            className="w-full border rounded-lg p-3 h-32 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            required
+          ></textarea>
+
+          <button
+            type="submit"
+            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg transition-colors"
+          >
+            Gönder
+          </button>
+        </form>
+      </section>
+
+      {/* CTA BAR (mobil) */}
+      <div className="fixed bottom-0 left-0 w-full bg-white shadow-inner border-t py-3 flex justify-around md:hidden z-50">
+        <a
+          href={`tel:${PHONE}`}
+          className="flex flex-col items-center text-indigo-600 font-semibold"
+        >
+          📞 <span className="text-sm">Ara</span>
+        </a>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col items-center text-green-600 font-semibold"
+        >
+          💬 <span className="text-sm">WhatsApp</span>
+        </a>
+        <a
+          href={MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col items-center text-indigo-600 font-semibold"
+        >
+          📍 <span className="text-sm">Konum</span>
+        </a>
+      </div>
     </>
   );
 }
 
-function ContactCard({ title, desc, children }) {
+function ContactCard({ icon, title, info, href, color }) {
   return (
-    <article className="rounded-2xl border bg-white p-5 shadow-sm">
-      <h2 className="text-lg font-semibold">{title}</h2>
-      {desc && <p className="mt-1 text-neutral-600">{desc}</p>}
-      {children}
-    </article>
+    <div className="rounded-2xl border bg-white shadow-sm p-6 text-center flex flex-col items-center">
+      <div className="text-3xl mb-3">{icon}</div>
+      <h3 className="text-lg font-semibold text-neutral-800">{title}</h3>
+      <p className="text-neutral-600 mb-4">{info}</p>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`inline-flex items-center justify-center ${color} text-white font-semibold px-5 py-2 rounded-full shadow transition-all`}
+      >
+        İletişime Geç
+      </a>
+    </div>
   );
 }
