@@ -1,3 +1,4 @@
+'use client';
 // app/iletisim/page.jsx
 import React from "react";
 
@@ -106,25 +107,6 @@ export default function ContactPage() {
     </>
   );
 }
-
-function ContactCard({ icon, title, info, href, color }) {
-  return (
-    <div className="rounded-2xl border bg-white shadow-sm p-6 text-center flex flex-col items-center">
-      <div className="text-3xl mb-3">{icon}</div>
-      <h3 className="text-lg font-semibold text-neutral-800">{title}</h3>
-      <p className="text-neutral-600 mb-4">{info}</p>
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`inline-flex items-center justify-center ${color} text-white font-semibold px-5 py-2 rounded-full shadow transition-all`}
-      >
-        İletişime Geç
-      </a>
-    </div>
-  );
-}
-
 
 // ---- Bileşenler ----
 function ContactCard({ icon, title, info, href, color }) {
