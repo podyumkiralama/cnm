@@ -31,7 +31,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             <li><a href="/podyum-kiralama" className="hover:text-white transition-colors">Podyum Kiralama</a></li>
             <li><a href="/led-ekran-kiralama" className="hover:text-white transition-colors">LED Ekran Kiralama</a></li>
-            <li><a href="/ses-isik-kiralama" className="hover:text-white transition-colors">Ses & Işık Sistemleri</a></li>
+            <li><a href="/ses-isik-sistemleri" className="hover:text-white transition-colors">Ses & Işık Sistemleri</a></li>
             <li><a href="/sahne-kiralama" className="hover:text-white transition-colors">Sahne Kiralama</a></li>
             <li><a href="/cadir-kiralama" className="hover:text-white transition-colors">Çadır Kiralama</a></li>
           </ul>
