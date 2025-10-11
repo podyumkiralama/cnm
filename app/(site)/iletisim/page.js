@@ -71,7 +71,7 @@ export default function ContactPage() {
             </a>
           </ContactCard>
 
-          <ContactCard title="Adres" desc={"İstanbul / Türkiye (mobil kurulum)">}
+          <ContactCard title="Adres" desc="İstanbul / Türkiye (mobil kurulum)">}
             <a
               href={MAPS_URL}
               target="_blank"
