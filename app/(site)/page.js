@@ -14,6 +14,7 @@ export default function HomePage() {
           alt="Sahneva etkinlik prodüksiyon sahnesi: ses ve ışık ekipmanlarıyla kurulu sahne"
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover"
         />
