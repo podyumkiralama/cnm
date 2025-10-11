@@ -41,6 +41,15 @@ export default function RootLayout({ children }) {
   return (
     <html lang="tr">
       <head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J5YK10YLLC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-J5YK10YLLC');
+</script>
         {/* Trusted Types policy — TT açıkken innerHTML vb. hatalarını engeller */}
         <Script id="tt-policy" strategy="beforeInteractive">{`
           (function () {
