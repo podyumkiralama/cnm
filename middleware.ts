@@ -43,18 +43,18 @@ export function middleware(req: NextRequest) {
   res.headers.set('X-Content-Type-Options', 'nosniff')
   res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
   res.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
-  res.headers.set('Cross-Origin-Opener-Policy', 'same-origin')
   res.headers.set('X-DNS-Prefetch-Control', 'on')
 
   if (isIletisim) {
     res.headers.set('Content-Security-Policy', mapsCsp)
-    // COEP'i açıkça pasifleştir (bazı CDN'ler ekliyorsa üzerine yaz)
+    // COEP/COOP'u AÇIKÇA kapat
     res.headers.set('Cross-Origin-Embedder-Policy', 'unsafe-none')
-    // CORP’u da gevşet (içeri aktarılan kaynaklar için)
+    res.headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups')
     res.headers.set('Cross-Origin-Resource-Policy', 'cross-origin')
   } else {
     res.headers.set('Content-Security-Policy', baseCsp)
     res.headers.set('Cross-Origin-Embedder-Policy', 'require-corp')
+    res.headers.set('Cross-Origin-Opener-Policy', 'same-origin')
     res.headers.set('Cross-Origin-Resource-Policy', 'same-origin')
   }
 
@@ -62,7 +62,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)',
-  ],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)'],
 }
