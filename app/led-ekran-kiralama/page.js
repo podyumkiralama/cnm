@@ -61,7 +61,7 @@ export const metadata = {
     images:
       svc?.img
         ? [{ url: svc.img }]
-        : [{ url: "/img/led/hero-og.webp" }], // OG fallback
+        : [{ url: "/img/hizmet-led-ekran.webp" }], // OG fallback
   },
 };
 
@@ -369,3 +369,4 @@ export default function Page() {
     </>
   );
 }
+
