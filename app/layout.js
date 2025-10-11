@@ -38,18 +38,30 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const GA_ID = "G-J5YK10YLLC";
+
   return (
     <html lang="tr">
       <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J5YK10YLLC"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+        {/* Google Analytics (GA4) */}
+        <Script
+          id="ga4-src"
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+        />
+        <Script
+          id="ga4-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${GA_ID}', { page_path: window.location.pathname });
+            `,
+          }}
+        />
 
-  gtag('config', 'G-J5YK10YLLC');
-</script>
         {/* Trusted Types policy — TT açıkken innerHTML vb. hatalarını engeller */}
         <Script id="tt-policy" strategy="beforeInteractive">{`
           (function () {
@@ -74,15 +86,9 @@ export default function RootLayout({ children }) {
         `}</Script>
       </head>
 
-      {/* Inter fontu tüm sayfaya uygula; scroll-padding için navbar yüksekliğini hesaba kat */}
       <body className={`${inter.className} scroll-smooth`}>
         <Navbar />
-
-        {/* Navbar 64px ise mobilde 64, md'de 80 padding veriyoruz */}
-        <main className="pt-16 md:pt-20">
-          {children}
-        </main>
-
+        <main className="pt-16 md:pt-20">{children}</main>
         <Footer />
 
         {/* Organization JSON-LD */}
