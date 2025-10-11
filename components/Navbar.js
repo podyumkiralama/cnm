@@ -9,6 +9,7 @@ import { useState, useEffect, useRef } from "react";
 const serviceLinks = [
   { href: "/podyum-kiralama", label: "Podyum Kiralama" },
   { href: "/led-ekran-kiralama", label: "LED Ekran Kiralama" },
+  { href: "/ses-isik-sistemleri", label: "Ses ışık sistemleri" },
   { href: "/cadir-kiralama", label: "Çadır Kiralama" },
   { href: "/masa-sandalye-kiralama", label: "Masa Sandalye Kiralama" },
   { href: "/sahne-kiralama", label: "Sahne Kiralama" },
