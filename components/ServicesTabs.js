@@ -9,13 +9,14 @@ export default function ServicesTabs() {
   const [active, setActive] = useState(0);
   const baseId = useId();
 
-  // Görsel hedef boyutları (PageSpeed için optimize)
+  // Görsel hedef boyutları – PSI için optimize
+  // Mobil: 100vw (≈360–414px), md: 48vw, lg+: ~36–40vw
   const IMG_SIZES =
-    "(min-width:1536px) 640px, " +  // 2xl container yarısı
-    "(min-width:1280px) 560px, " +  // xl container yarısı
-    "(min-width:1024px) 480px, " +  // lg container yarısı
-    "(min-width:768px) 50vw, " +    // md: iki kolon
-    "100vw";                        // sm: tek kolon
+    "(max-width: 640px) 100vw, " +   // sm
+    "(max-width: 768px) 92vw, " +    // md altı
+    "(max-width: 1024px) 48vw, " +   // md: 2 kolon
+    "(max-width: 1280px) 40vw, " +   // lg
+    "36vw";                          // xl+
 
   return (
     <section className="container py-10 md:py-14">
@@ -23,7 +24,6 @@ export default function ServicesTabs() {
         Hizmetlerimiz
       </h2>
 
-      {/* Sekmeler */}
       <div
         role="tablist"
         aria-label="Hizmetler"
@@ -50,7 +50,6 @@ export default function ServicesTabs() {
         ))}
       </div>
 
-      {/* Paneller */}
       {services.map((s, i) => {
         const isActive = i === active;
         return (
