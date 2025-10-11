@@ -74,27 +74,11 @@ export default function ContactPage() {
           ></iframe>
         </div>
 
-        {/* Basit iletişim formu (Formspree ile ÇALIŞIR) */}
-      <section className="container grid gap-10 pb-20 md:grid-cols-2">
-        {/* Harita kutusu */}
-        <div className="rounded-2xl overflow-hidden border bg-white shadow-md">
-          <iframe
-            title="Sahneva Konumu"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3006.7561988118778!2d28.97663777518891!3d41.096173214009376!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab7eef124ac6d%3A0x27d8390d39336498!2sSahneva%20Organizasyon!5e0!3m2!1str!2str!4v1760186819441!5m2!1str!2str"
-            width="100%"
-            height="380"
-            style={{ border: 0 }}
-            allowFullScreen=""
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
-
         {/* Çalışan iletişim formu */}
         <form
           action="https://formspree.io/f/xanppven"
           method="POST"
-          accept-charset="UTF-8"
+          acceptCharset="UTF-8"
           className="rounded-2xl border bg-white shadow-md p-8 space-y-5"
         >
           <h2 className="text-2xl font-bold text-neutral-800 mb-2">Hızlı Teklif Formu</h2>
