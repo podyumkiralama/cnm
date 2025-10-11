@@ -51,7 +51,7 @@ export default function ContactPage() {
 
         <ContactCard
           icon="✉️"
-          title="E-posta"
+          title="E‑posta"
           info="info@sahneva.com"
           href={`mailto:${MAIL}`}
           color="bg-neutral-800 hover:bg-black"
