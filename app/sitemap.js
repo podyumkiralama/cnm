@@ -22,6 +22,7 @@ export default function sitemap() {
 
   // Gerekirse slug düzeltmeleri (alias → canonical)
   const CANONICALS = {
+    "ses-isik-sistemleri": "ses-isik-sistemleri",
     // başka eşlemeler gerekiyorsa buraya ekle
   };
 
