@@ -57,7 +57,30 @@ export default function RootLayout({ children }) {
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', '${GA_ID}', { page_path: window.location.pathname });
+              // İlk yüklemede sayfa görüntüleme
+              gtag('config', '${GA_ID}', { page_path: location.pathname + location.search });
+
+              // App Router'da gezinmeleri yakala (pushState/replaceState + popstate)
+              (function(history) {
+                const send = () => {
+                  if (!window.gtag) return;
+                  const url = location.pathname + location.search;
+                  gtag('config', '${GA_ID}', { page_path: url });
+                };
+
+                const wrap = (type) => {
+                  const orig = history[type];
+                  return function() {
+                    const ret = orig.apply(this, arguments);
+                    try { send(); } catch (e) {}
+                    return ret;
+                  };
+                };
+
+                history.pushState = wrap('pushState');
+                history.replaceState = wrap('replaceState');
+                window.addEventListener('popstate', send);
+              })(window.history);
             `,
           }}
         />
