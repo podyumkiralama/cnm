@@ -58,12 +58,14 @@ export const metadata = {
       "Konser, lansman, toplantı ve açık hava etkinlikleri için LED ekran kiralama. P2–P6 seçenekleri, rigging/ground stack, canlı miksaj.",
     url: "https://sahneva.com/led-ekran-kiralama",
     type: "article",
-    images:
-      svc?.img
-        ? [{ url: svc.img }]
-        : [{ url: "/img/hizmet-led-ekran.webp" }], // OG fallback
+    images: [
+      { url: svc?.img ?? "/img/hizmet-led-ekran.webp" }, // OG fallback garanti
+    ],
   },
 };
+
+// (Opsiyonel) ISR: içerik düzeltmelerini hızlı yansıtmak için
+export const revalidate = 60;
 
 // ---------- UZUN MAKALE ----------
 function LongArticleLed() {
@@ -74,7 +76,7 @@ function LongArticleLed() {
         <h2 className="text-2xl md:text-3xl font-extrabold">LED Ekran Kiralama Nedir?</h2>
         <p>
           LED ekran; modüler panellerin birleşmesiyle istenen ölçüde kurulan, yüksek parlaklık ve
-          netlik sunan görüntü sistemi̇dir. <strong>Sahneva</strong> olarak; P2–P6 piksel aralığında
+          netlik sunan görüntü sistemidir. <strong>Sahneva</strong> olarak; P2–P6 piksel aralığında
           iç/dış mekân paneller, profesyonel içerik yönetimi, canlı kamera yayını ve teknik
           operasyonla anahtar teslim hizmet veriyoruz.
         </p>
@@ -262,8 +264,8 @@ export default function Page() {
     svc?.desc ??
     "P2–P6 aralığında iç/dış mekân LED ekran kiralama. Yüksek parlaklık, profesyonel yayın ve teknik ekip.";
 
-  // HERO görseli için fallback — /public/img/led/hero.webp dosyasını eklemeyi unutma
-  const heroSrc = svc?.img ?? "/img/led/hero.webp";
+  // HERO görseli: svc.img varsa onu, yoksa /img/hizmet-led-ekran.webp kullan.
+  const heroSrc = svc?.img ?? "/img/hizmet-led-ekran.webp";
 
   return (
     <>
@@ -306,7 +308,7 @@ export default function Page() {
                 <ul className="mt-3 space-y-1 text-neutral-700">
                   {p.includes.map((inc, ii) => (
                     <li key={`pkgi-${i}-${ii}`} className="flex gap-2">
-                      <span>•</span> <span>{inc}</span>
+                      <span aria-hidden>•</span> <span>{inc}</span>
                     </li>
                   ))}
                 </ul>
@@ -335,7 +337,7 @@ export default function Page() {
             ))}
           </div>
           <p className="mt-3 text-sm text-neutral-500">
-            Not: Görselleri <code>/public/img/led/</code> klasörüne ekleyin. (Örn: hero.webp, hero-og.webp, 1.webp, 2.webp, 3.webp)
+            Not: Görselleri <code>/public/img/led/</code> klasörüne ekleyin.
           </p>
         </section>
       )}
@@ -369,5 +371,3 @@ export default function Page() {
     </>
   );
 }
-
-
