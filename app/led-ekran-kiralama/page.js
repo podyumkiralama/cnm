@@ -44,6 +44,7 @@ const CONTENT = {
   ],
 };
 
+// ---------- META ----------
 export const metadata = {
   title: `${svc?.title ?? "LED Ekran Kiralama"} | Sahneva`,
   description:
@@ -57,10 +58,14 @@ export const metadata = {
       "Konser, lansman, toplantı ve açık hava etkinlikleri için LED ekran kiralama. P2–P6 seçenekleri, rigging/ground stack, canlı miksaj.",
     url: "https://sahneva.com/led-ekran-kiralama",
     type: "article",
-    images: svc?.img ? [{ url: svc.img }] : [],
+    images:
+      svc?.img
+        ? [{ url: svc.img }]
+        : [{ url: "/img/led/hero-og.webp" }], // OG fallback
   },
 };
 
+// ---------- UZUN MAKALE ----------
 function LongArticleLed() {
   return (
     <section className="container max-w-4xl mx-auto py-10 md:py-14 space-y-10">
@@ -250,27 +255,31 @@ function LongArticleLed() {
   );
 }
 
+// ---------- SAYFA ----------
 export default function Page() {
   const title = svc?.title ?? "LED Ekran Kiralama";
   const desc =
     svc?.desc ??
     "P2–P6 aralığında iç/dış mekân LED ekran kiralama. Yüksek parlaklık, profesyonel yayın ve teknik ekip.";
 
+  // HERO görseli için fallback — /public/img/led/hero.webp dosyasını eklemeyi unutma
+  const heroSrc = svc?.img ?? "/img/led/hero.webp";
+
   return (
     <>
       {/* HERO */}
       <section className="relative h-[300px] md:h-[400px] w-full overflow-hidden rounded-b-3xl">
-        {svc?.img && (
-          <Image
-            src={svc.img}
-            alt={title}
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-            priority
-          />
+        <Image
+          src={heroSrc}
+          alt={title}
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+          priority
+        />
+        {CONTENT.heroOverlay && (
+          <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
         )}
-        <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
         <div className="absolute inset-0 flex items-center justify-center text-center text-white px-4">
           <h1 className="relative z-10 text-3xl md:text-5xl font-extrabold drop-shadow-lg">
             {title}
@@ -326,7 +335,7 @@ export default function Page() {
             ))}
           </div>
           <p className="mt-3 text-sm text-neutral-500">
-            Not: Görselleri <code>/public/img/led/</code> klasörüne ekleyin.
+            Not: Görselleri <code>/public/img/led/</code> klasörüne ekleyin. (Örn: hero.webp, hero-og.webp, 1.webp, 2.webp, 3.webp)
           </p>
         </section>
       )}
