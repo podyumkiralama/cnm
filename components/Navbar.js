@@ -11,6 +11,7 @@ const serviceLinks = [
   { href: "/led-ekran-kiralama", label: "LED Ekran Kiralama" },
   { href: "/cadir-kiralama", label: "Çadır Kiralama" },
   { href: "/masa-sandalye-kiralama", label: "Masa Sandalye Kiralama" },
+  { href: "/sahne-kiralama", label: "Sahne Kiralama" },
 ];
 
 export default function Navbar() {
