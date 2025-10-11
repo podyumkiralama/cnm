@@ -74,31 +74,59 @@ export default function ContactPage() {
           ></iframe>
         </div>
 
-        {/* Basit iletişim formu */}
-        <form className="rounded-2xl border bg-white shadow-md p-8 space-y-5">
-          <h2 className="text-2xl font-bold text-neutral-800 mb-2">
-            Hızlı Teklif Formu
-          </h2>
+        {/* Basit iletişim formu (Formspree ile ÇALIŞIR) */}
+      <section className="container grid gap-10 pb-20 md:grid-cols-2">
+        {/* Harita kutusu */}
+        <div className="rounded-2xl overflow-hidden border bg-white shadow-md">
+          <iframe
+            title="Sahneva Konumu"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3006.7561988118778!2d28.97663777518891!3d41.096173214009376!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab7eef124ac6d%3A0x27d8390d39336498!2sSahneva%20Organizasyon!5e0!3m2!1str!2str!4v1760186819441!5m2!1str!2str"
+            width="100%"
+            height="380"
+            style={{ border: 0 }}
+            allowFullScreen=""
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        {/* Çalışan iletişim formu */}
+        <form
+          action="https://formspree.io/f/XXXXXXXX" // <- Formspree form ID'n ile DEĞİŞTİR
+          method="POST"
+          accept-charset="UTF-8"
+          className="rounded-2xl border bg-white shadow-md p-8 space-y-5"
+        >
+          <h2 className="text-2xl font-bold text-neutral-800 mb-2">Hızlı Teklif Formu</h2>
           <p className="text-neutral-600 text-sm mb-4">
             Etkinlik bilgilerinizi bırakın, aynı gün dönüş yapalım.
           </p>
 
           <input
             type="text"
+            name="name"
             placeholder="Ad Soyad"
             className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             required
           />
           <input
             type="email"
+            name="email"
             placeholder="E-posta"
             className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            required
           />
           <textarea
+            name="message"
             placeholder="Etkinlik türü, tarih, şehir, kişi sayısı..."
             className="w-full border rounded-lg p-3 h-32 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500"
             required
           ></textarea>
+
+          {/* Gizli alanlar */}
+          <input type="hidden" name="_subject" value="Sahneva | Yeni Hızlı Teklif" />
+          <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
+          <input type="hidden" name="_redirect" value="https://sahneva.com/tesekkurler" />
 
           <button
             type="submit"
@@ -106,6 +134,11 @@ export default function ContactPage() {
           >
             Gönder
           </button>
+
+          <p className="text-xs text-neutral-500 mt-2">
+            Gönderim sonrası teşekkür sayfasına yönlendirilirsiniz. Sorun yaşarsanız
+            <a href={`mailto:${MAIL}`} className="underline ml-1">{MAIL}</a> adresine e‑posta atabilirsiniz.
+          </p>
         </form>
       </section>
 
