@@ -16,12 +16,11 @@ const WHATSAPP_TEXT =
 const WA_URL = `https://wa.me/${PHONE_TEL.replace("+", "")}?text=${encodeURIComponent(
   WHATSAPP_TEXT
 )}`;
-const MAPS_URL = "https://maps.app.goo.gl/3ZG46zKe7w9nKPa79?g_st=aç"; // sabit konum
+const MAPS_URL = "https://maps.app.goo.gl/3ZG46zKe7w9nKPa79?g_st=aç";
 
 export default function ContactPage() {
   return (
     <>
-      {/* HERO */}
       <section className="container py-12 md:py-16">
         <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">İletişim</h1>
         <p className="mt-3 text-neutral-600 max-w-2xl">
@@ -30,9 +29,7 @@ export default function ContactPage() {
         </p>
       </section>
 
-      {/* ANA BLOK */}
       <section className="container pb-16 grid gap-8 lg:grid-cols-3">
-        {/* SOL SÜTUN: Hızlı kartlar */}
         <div className="space-y-4 lg:col-span-1">
           <ContactCard
             title="Telefon"
@@ -71,7 +68,7 @@ export default function ContactPage() {
             </a>
           </ContactCard>
 
-          <ContactCard title="Adres" desc="İstanbul / Türkiye (mobil kurulum)">}
+          <ContactCard title="Adres" desc="İstanbul / Türkiye (mobil kurulum)">
             <a
               href={MAPS_URL}
               target="_blank"
@@ -96,9 +93,7 @@ export default function ContactPage() {
           </ContactCard>
         </div>
 
-        {/* SAĞ SÜTUN: Harita + Hızlı formik alanı */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Harita kutusu */}
           <div className="rounded-2xl border bg-white shadow-sm overflow-hidden">
             <div className="p-5 flex items-start justify-between gap-4">
               <div>
@@ -119,7 +114,6 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Hızlı Teklif Alanı (form yerine yönlendirme) */}
           <div className="rounded-2xl border bg-white shadow-sm p-5">
             <h2 className="text-lg font-semibold">Hızlı Teklif</h2>
             <p className="text-neutral-600">
@@ -148,7 +142,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* JSON‑LD (LocalBusiness) */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
