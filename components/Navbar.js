@@ -16,10 +16,11 @@ const serviceLinks = [
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);       // desktop dropdown
-  const [mobileOpen, setMobileOpen] = useState(false);           // mobile menu
+  const [servicesOpen, setServicesOpen] = useState(false);             // desktop dropdown
+  const [mobileOpen, setMobileOpen] = useState(false);                 // mobile menu
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false); // mobile accordion
   const dropdownRef = useRef(null);
+  const hoverTimer = useRef(null);
 
   // Scroll durumu
   useEffect(() => {
@@ -72,6 +73,16 @@ export default function Navbar() {
   const active = (href) =>
     pathname === href || (href !== "/" && pathname?.startsWith(href));
 
+  // --- Hover intent helpers (flicker önler)
+  const openNow = () => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    setServicesOpen(true);
+  };
+  const closeWithDelay = () => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setServicesOpen(false), 150);
+  };
+
   return (
     <>
       <header
@@ -82,8 +93,8 @@ export default function Navbar() {
             : "bg-white border-transparent",
         ].join(" ")}
       >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 overflow-visible">
+          <div className="flex items-center justify-between h-16 overflow-visible">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2" aria-label="Sahneva Anasayfa">
               <Image
@@ -97,7 +108,7 @@ export default function Navbar() {
             </Link>
 
             {/* Masaüstü Menü */}
-            <nav className="hidden md:flex items-center gap-6">
+            <nav className="hidden md:flex items-center gap-6 overflow-visible">
               <Link
                 href="/hakkimizda"
                 className={[
@@ -111,10 +122,12 @@ export default function Navbar() {
 
               {/* Hizmetler Dropdown (Desktop) */}
               <div
-                className="relative"
+                className="relative overflow-visible"
                 ref={dropdownRef}
-                onMouseEnter={() => setServicesOpen(true)}
-                onMouseLeave={() => setServicesOpen(false)}
+                onMouseEnter={openNow}
+                onMouseLeave={closeWithDelay}
+                onFocus={openNow}
+                onBlur={closeWithDelay}
               >
                 <button
                   type="button"
@@ -125,13 +138,24 @@ export default function Navbar() {
                   ].join(" ")}
                   aria-haspopup="true"
                   aria-expanded={servicesOpen}
-                  onClick={() => setServicesOpen((s) => !s)}
+                  onClick={() => setServicesOpen((s) => !s)} // tıklamayla da aç/kapat
                 >
                   Hizmetler
                 </button>
 
+                {/* GAP KÖPRÜSÜ: buton ile panel arasındaki boşluğu köprüler */}
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 right-0 top-full h-2"
+                  onMouseEnter={openNow}
+                />
+
                 {servicesOpen && (
-                  <div className="absolute left-0 mt-2 w-56 bg-white border border-neutral-200 rounded-lg shadow-lg z-50">
+                  <div
+                    className="absolute left-0 top-full mt-2 w-56 bg-white border border-neutral-200 rounded-lg shadow-lg z-[60]"
+                    onMouseEnter={openNow}
+                    onMouseLeave={closeWithDelay}
+                  >
                     <ul className="py-1">
                       {serviceLinks.map(({ href, label }) => (
                         <li key={href}>
@@ -160,7 +184,7 @@ export default function Navbar() {
                 İletişim
               </Link>
 
-              {/* WhatsApp CTA (Desktop) - kontrast düzeltildi */}
+              {/* WhatsApp CTA (Desktop) */}
               <a
                 href="https://wa.me/905453048671"
                 target="_blank"
@@ -297,7 +321,7 @@ export default function Navbar() {
             İletişim
           </Link>
 
-          {/* WhatsApp CTA (Mobil) - kontrast düzeltildi */}
+          {/* WhatsApp CTA (Mobil) */}
           <a
             href="https://wa.me/905453048671"
             target="_blank"
