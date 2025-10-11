@@ -248,7 +248,7 @@ export default function Page() {
               <li>Beam/spot, wash, blinder, haze/duman</li>
               <li>DMX programlama ve show control</li>
             </ul>
-            <Link href="/ses-isik-kiralama" className="mt-3 inline-block text-sm underline">
+            <Link href="/ses-isik-sistemleri" className="mt-3 inline-block text-sm underline">
               Ses & Işık kiralama →
             </Link>
           </div>
@@ -311,3 +311,4 @@ export default function Page() {
     </>
   );
 }
+
