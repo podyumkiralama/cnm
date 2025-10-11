@@ -4,7 +4,17 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import Image from "next/image";
 
-// Görsellerini /public/img/galeri/ altına koy
+// Kart kapakları için hedef genişlikler (w=750 seçimlerini engeller)
+const COVER_SIZES =
+  "(max-width: 640px) 320px, " +   // telefon: kart ≈320px (DPR2 -> 640w)
+  "(max-width: 768px) 416px, " +   // küçük tablet
+  "(max-width: 1024px) 480px, " +  // tablet (2 sütun)
+  "360px";                         // ≥1024px, 3 sütunda kart ≈360px
+
+// Lightbox büyük görsel
+const LIGHTBOX_SIZES = "(max-width: 1024px) 100vw, 1024px";
+
+// Görseller /public/img/galeri altında
 const GALLERIES = {
   "Podyum Kiralama": [
     "/img/galeri/podyum-kiralama-1.webp",
@@ -106,14 +116,12 @@ const GALLERIES = {
 };
 
 export default function ProjectsGallery() {
-  // ✅ JS dosyasında tip yazmayın
   const [isOpen, setIsOpen] = useState(false);
   const [anim, setAnim] = useState(false);
   const [title, setTitle] = useState("");
   const [items, setItems] = useState([]);
   const [index, setIndex] = useState(0);
 
-  // touch swipe
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
@@ -138,12 +146,10 @@ export default function ProjectsGallery() {
     setIndex((i) => (i + 1) % items.length);
   }, [items.length]);
 
-  // modal açıkken body scroll kilidi + klavye
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
     const onKey = (e) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowLeft") prev();
@@ -156,7 +162,6 @@ export default function ProjectsGallery() {
     };
   }, [isOpen, close, prev, next]);
 
-  // touch swipe handlers (mobil)
   const onTouchStart = (e) => {
     touchStartX.current = e.changedTouches[0].clientX;
   };
@@ -170,11 +175,9 @@ export default function ProjectsGallery() {
 
   return (
     <section className="container py-14 md:py-16">
-      <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">
-        Yaptıklarımız
-      </h2>
+      <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">Yaptıklarımız</h2>
 
-      {/* mobil uyumlu grid: 1 / 2 / 3 sütun */}
+      {/* 1 / 2 / 3 sütun grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {Object.entries(GALLERIES).map(([groupTitle, images]) => {
           const cover = images[0];
@@ -192,8 +195,11 @@ export default function ProjectsGallery() {
                   src={cover}
                   alt={`${groupTitle} kapak görseli`}
                   fill
-                  sizes="(min-width: 1024px) 33vw, 100vw"
                   className="object-cover group-hover:scale-105 transition-transform"
+                  sizes={COVER_SIZES}
+                  quality={72}
+                  decoding="async"
+                  fetchPriority="low"
                   loading="lazy"
                 />
                 <span className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
@@ -221,7 +227,6 @@ export default function ProjectsGallery() {
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
-          {/* Kapat */}
           <button
             className="absolute top-4 right-4 md:top-6 md:right-6 text-white/90 hover:text-white bg-white/10 hover:bg-white/20 rounded-full p-2"
             onClick={close}
@@ -230,7 +235,6 @@ export default function ProjectsGallery() {
             ✕
           </button>
 
-          {/* Önceki */}
           <button
             className="absolute top-1/2 left-4 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white rounded-full w-12 h-12 md:w-16 md:h-16 flex items-center justify-center text-3xl md:text-5xl shadow-lg transition"
             onClick={prev}
@@ -239,7 +243,6 @@ export default function ProjectsGallery() {
             ‹
           </button>
 
-          {/* Sonraki */}
           <button
             className="absolute top-1/2 right-4 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white rounded-full w-12 h-12 md:w-16 md:h-16 flex items-center justify-center text-3xl md:text-5xl shadow-lg transition"
             onClick={next}
@@ -248,7 +251,6 @@ export default function ProjectsGallery() {
             ›
           </button>
 
-          {/* Büyük görsel */}
           <div
             className={`relative w-full max-w-5xl aspect-[16/10] transform transition-transform duration-200 ${
               anim ? "scale-100" : "scale-95"
@@ -259,13 +261,14 @@ export default function ProjectsGallery() {
               src={items[index]}
               alt={`${title} görseli ${index + 1}`}
               fill
-              sizes="(min-width: 1024px) 1024px, 100vw"
               className="object-contain"
+              sizes={LIGHTBOX_SIZES}
+              quality={80}
               priority
+              decoding="async"
             />
           </div>
 
-          {/* Başlık / sayaç */}
           <div className="absolute bottom-4 left-0 right-0 text-center text-white/90 text-sm">
             {title} — {index + 1}/{items.length}
           </div>
