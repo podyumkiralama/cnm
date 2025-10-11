@@ -1,122 +1,70 @@
-// app/(site)/iletisim/page.jsx
-import React from "react";
-import ClientContactForm from "@/components/ClientContactForm";
-
-export const metadata = {
-  title: "İletişim | Sahneva",
-  description:
-    "Sahne, podyum, LED ekran, ses ve ışık sistemleri için bize hemen ulaşın. Hızlı teklif, modern iletişim formu ve konum bilgileri burada.",
-  alternates: { canonical: "/iletisim" },
+// next.config.mjs
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  async headers() {
+    return [
+      {
+        source: "/iletisim",
+        headers: [
+          { key: "Cross-Origin-Embedder-Policy", value: "unsafe-none" },
+          { key: "Cross-Origin-Opener-Policy",   value: "same-origin-allow-popups" },
+          { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              "base-uri 'self'",
+              "object-src 'none'",
+              "frame-ancestors 'self'",
+              // Google Maps iframe
+              "frame-src https://www.google.com https://maps.google.com https://www.google.com.tr",
+              // Görseller (Maps)
+              "img-src 'self' data: blob: https: https://maps.gstatic.com https://maps.googleapis.com https://www.google.com https://www.google.com.tr",
+              "font-src 'self' data:",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.googletagmanager.com https://www.google-analytics.com",
+              // 🔴 Formspree + Maps API izinleri (kritik satır)
+              "connect-src 'self' blob: https://formspree.io https://api.formspree.io https://maps.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://stats.g.doubleclick.net",
+              // Form HTML submit kullanırsan da sorun çıkmasın diye:
+              "form-action 'self' https://formspree.io",
+              "worker-src 'self' blob:",
+              "style-src 'self' 'unsafe-inline' blob:",
+              "style-src-elem 'self' 'unsafe-inline' blob:",
+              "style-src-attr 'unsafe-inline'",
+            ].join("; "),
+          },
+        ],
+      },
+      {
+        // diğer sayfalar – COEP/COOP yok; genel güvenlik header’ları
+        source: "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains; preload" },
+          { key: "X-Frame-Options",           value: "SAMEORIGIN" },
+          { key: "X-Content-Type-Options",    value: "nosniff" },
+          { key: "Referrer-Policy",           value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy",        value: "camera=(), microphone=(), geolocation=()" },
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              "base-uri 'self'",
+              "object-src 'none'",
+              "frame-ancestors 'self'",
+              "frame-src https://www.google.com https://maps.google.com https://www.google.com.tr",
+              "img-src 'self' data: blob: https:",
+              "font-src 'self' data:",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.googletagmanager.com https://www.google-analytics.com",
+              "connect-src 'self' blob: https://www.google-analytics.com https://region1.google-analytics.com https://stats.g.doubleclick.net",
+              "worker-src 'self' blob:",
+              "style-src 'self' 'unsafe-inline' blob:",
+              "style-src-elem 'self' 'unsafe-inline' blob:",
+              "style-src-attr 'unsafe-inline'",
+            ].join("; "),
+          },
+        ],
+      },
+    ];
+  },
 };
 
-const PHONE = "+905453048671";
-const MAIL = "info@sahneva.com";
-const WHATSAPP_URL = `https://wa.me/${PHONE.replace("+", "")}?text=${encodeURIComponent(
-  "Merhaba, etkinlik hakkında bilgi almak istiyorum."
-)}`;
-const MAPS_URL = "https://maps.app.goo.gl/3ZG46zKe7w9nKPa79?g_st=aç";
-
-export default function ContactPage() {
-  return (
-    <>
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-indigo-600 to-purple-700 text-white py-20">
-        <div className="container text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-            İletişim Kurun
-          </h1>
-          <p className="mt-4 text-lg opacity-90 max-w-2xl mx-auto">
-            Profesyonel ekipman kiralama ve etkinlik prodüksiyon çözümleri için
-            bizimle iletişime geçin.
-          </p>
-        </div>
-      </section>
-
-      {/* İLETİŞİM BLOKLARI */}
-      <section className="container grid gap-8 py-16 md:grid-cols-3">
-        <ContactCard
-          icon="📞"
-          title="Telefon"
-          info="+90 545 304 86 71"
-          href={`tel:${PHONE}`}
-          color="bg-indigo-600 hover:bg-indigo-700"
-        />
-        <ContactCard
-          icon="💬"
-          title="WhatsApp"
-          info="Hızlı mesaj gönderin"
-          href={WHATSAPP_URL}
-          color="bg-green-600 hover:bg-green-700"
-        />
-        <ContactCard
-          icon="✉️"
-          title="E-posta"
-          info={MAIL}
-          href={`mailto:${MAIL}`}
-          color="bg-neutral-800 hover:bg-black"
-        />
-      </section>
-
-      {/* HARİTA ve FORM */}
-      <section className="container grid gap-10 pb-20 md:grid-cols-2">
-        {/* Harita kutusu */}
-        <div className="rounded-2xl overflow-hidden border bg-white shadow-md">
-          <iframe
-            title="Sahneva Konumu"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3006.7561988118778!2d28.97663777518891!3d41.096173214009376!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab7eef124ac6d%3A0x27d8390d39336498!2sSahneva%20Organizasyon!5e0!3m2!1str!2str!4v1760186819441!5m2!1str!2str"
-            width="100%"
-            height="380"
-            style={{ border: 0 }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </div>
-
-        {/* Çalışan iletişim formu (client component) */}
-        <ClientContactForm endpoint="https://formspree.io/f/xanppven" mail={MAIL} />
-      </section>
-
-      {/* CTA BAR (mobil) */}
-      <div className="fixed bottom-0 left-0 w-full bg-white shadow-inner border-t py-3 flex justify-around md:hidden z-50">
-        <a href={`tel:${PHONE}`} className="flex flex-col items-center text-indigo-600 font-semibold">
-          📞 <span className="text-sm">Ara</span>
-        </a>
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex flex-col items-center text-green-600 font-semibold"
-        >
-          💬 <span className="text-sm">WhatsApp</span>
-        </a>
-        <a
-          href={MAPS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex flex-col items-center text-indigo-600 font-semibold"
-        >
-          📍 <span className="text-sm">Konum</span>
-        </a>
-      </div>
-    </>
-  );
-}
-
-function ContactCard({ icon, title, info, href, color }) {
-  return (
-    <div className="rounded-2xl border bg-white shadow-sm p-6 text-center flex flex-col items-center">
-      <div className="text-3xl mb-3">{icon}</div>
-      <h3 className="text-lg font-semibold text-neutral-800">{title}</h3>
-      <p className="text-neutral-600 mb-4">{info}</p>
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`inline-flex items-center justify-center ${color} text-white font-semibold px-5 py-2 rounded-full shadow transition-all`}
-      >
-        İletişime Geç
-      </a>
-    </div>
-  );
-}
+export default nextConfig;
