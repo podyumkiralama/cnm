@@ -64,7 +64,7 @@ export default function ContactPage() {
         <div className="rounded-2xl overflow-hidden border bg-white shadow-md">
           <iframe
             title="Sahneva Konumu"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12047.739644848205!2d28.978358!3d41.008238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab9cc0b1c0c5d%3A0x6a6b9f98f847df!2sIstanbul!5e0!3m2!1str!2str!4v00000000000"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3006.7561988118778!2d28.97663777518891!3d41.096173214009376!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab7eef124ac6d%3A0x27d8390d39336498!2sSahneva%20Organizasyon!5e0!3m2!1str!2str!4v1760186819441!5m2!1str!2str"
             width="100%"
             height="380"
             style={{ border: 0 }}
