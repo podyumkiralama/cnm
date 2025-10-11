@@ -14,7 +14,7 @@ export default function sitemap() {
     "/ses-isik-sistemleri",
     "/cadir-kiralama",
     "/masa-sandalye-kiralama",
-    "/hizmetlerimiz",
+    "/hizmetler",
     "/hakkimizda",
     "/iletisim",
     "/sss",
