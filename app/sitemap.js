@@ -6,40 +6,28 @@ const site = "https://sahneva.com";
 export default function sitemap() {
   const now = new Date().toISOString();
 
-  // Sadece KANONİK kısa yollar ("/hizmetler" ve altı yok)
+  // Kanonik tekil sayfalar + HİZMETLER (liste sayfası)
   const singles = [
     "/",
+    "/hizmetler",            // ✅ indekslenecek
     "/podyum-kiralama",
     "/led-ekran-kiralama",
     "/ses-isik-sistemleri",
     "/cadir-kiralama",
     "/masa-sandalye-kiralama",
-    "/hizmetler",
     "/hakkimizda",
     "/iletisim",
     "/sss",
   ];
 
- 
+  // Servis slug’larını da kısa URL’lerle ekle (çakışma olursa set tekilleştirir)
+  const servicePaths = (services ?? []).map((s) => `/${s.slug}`);
 
-  // Servisleri kısa URL olarak üret ("/slug")
-  const serviceShortPaths =
-    services?.map((s) => `/${CANONICALS[s.slug] ?? s.slug}`) ?? [];
+  // Tekilleştir
+  const uniquePaths = Array.from(new Set([...singles, ...servicePaths]));
 
-  // /hizmetler ve /hizmetler/* içerenleri ayıkla, benzersizleştir
-  const uniquePaths = Array.from(
-    new Set(
-      [...singles, ...serviceShortPaths].filter(
-        (p) => p !== "/hizmetler" && !p.startsWith("/hizmetler/")
-      )
-    )
-  );
-
-  // Next.js app sitemap çıktısı
   return uniquePaths.map((p) => ({
     url: site + p,
     lastModified: now,
-    // changeFrequency: "weekly",   // istersen aç
-    // priority: 0.7,               // istersen aç
   }));
 }
