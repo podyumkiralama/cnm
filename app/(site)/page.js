@@ -3,6 +3,10 @@ import ServicesTabs from "../../components/ServicesTabs";
 import ProjectsGallery from "../../components/ProjectsGallery";
 import CorporateEvents from "../../components/CorporateEvents";
 import Faq from "../../components/Faq"; // ★ EKLENDİ
+// app/(site)/page.js
+export const dynamic = 'force-static';
+export const revalidate = 86400; // 24 saat (isteğine göre değiştir)
+
 
 export default function HomePage() {
   return (
