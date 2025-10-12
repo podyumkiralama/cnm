@@ -19,9 +19,7 @@ const nextConfig = {
   },
 
   experimental: {
-    // ⬇️ En kritik ayar: eski tarayıcı hedeflerini kapat → Legacy JS uyarısı biter
-    legacyBrowsers: false,
-    // paket importlarını optimize et (siz lucide-react kullanıyorsunuz)
+       // paket importlarını optimize et (siz lucide-react kullanıyorsunuz)
     optimizePackageImports: ["lucide-react"],
   },
 
