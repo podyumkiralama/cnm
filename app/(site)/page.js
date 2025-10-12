@@ -3,6 +3,7 @@ import Image from "next/image";
 import ServicesTabs from "../../components/ServicesTabs";
 import ProjectsGallery from "../../components/ProjectsGallery";
 import CorporateEvents from "../../components/CorporateEvents";
+import Faq from "../../components/Faq"; // <-- EKLENDİ
 
 export default function HomePage() {
   return (
@@ -111,10 +112,9 @@ export default function HomePage() {
 
       {/* KURUMSAL ETKİNLİKLER – H2 içerir (bileşen) */}
       <CorporateEvents />
-{/* SSS – H2 + details (component) */}
-<Faq />
 
-     
+      {/* SSS – H2 + details (component) */}
+      <Faq />
     </main>
   );
 }
