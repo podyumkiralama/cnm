@@ -1,14 +1,26 @@
 // app/(site)/page.js
 import Image from "next/image";
-import ServicesTabs from "../../components/ServicesTabs";
-import ProjectsGallery from "../../components/ProjectsGallery";
-import CorporateEvents from "../../components/CorporateEvents";
+import dynamic from "next/dynamic";
+
+// ⚡ Ağır bileşenleri ihtiyaç anında yükle (main thread ve JS boyutu düşer)
+const ServicesTabs = dynamic(() => import("../../components/ServicesTabs"), {
+  ssr: false,
+  loading: () => null,
+});
+const ProjectsGallery = dynamic(
+  () => import("../../components/ProjectsGallery"),
+  { ssr: false, loading: () => null }
+);
+const CorporateEvents = dynamic(
+  () => import("../../components/CorporateEvents"),
+  { ssr: false, loading: () => null }
+);
 
 export default function HomePage() {
   return (
     <main>
-      {/* HERO */}
-      <div className="full-bleed relative">
+      {/* HERO — LCP odaklı */}
+      <div className="relative isolate min-h-[70vh]">
         <Image
           src="/img/hero-bg.webp"
           alt="Sahneva etkinlik prodüksiyon sahnesi: ses ve ışık ekipmanlarıyla kurulu sahne"
@@ -72,17 +84,17 @@ export default function HomePage() {
               Organizasyonunuz için Ücretsiz Danışmanlık
             </h2>
             <p className="text-white/90 max-w-3xl mx-auto">
-              Etkinliğiniz için en doğru sahne, podyum, ses-ışık ve ekran çözümlerini
-              ücretsiz danışmanlık hizmetimizle öğrenin.
+              Etkinliğiniz için en doğru sahne, podyum, ses-ışık ve ekran
+              çözümlerini ücretsiz danışmanlık hizmetimizle öğrenin.
             </p>
           </div>
         </div>
       </div>
 
-      {/* HİZMETLER – H2 içerir (bileşen) */}
+      {/* HİZMETLER – H2 içerir (lazy) */}
       <ServicesTabs />
 
-      {/* GALERİ – H2 içerir (bileşen) */}
+      {/* GALERİ – H2 içerir (lazy) */}
       <ProjectsGallery />
 
       {/* NEDEN BİZ – H2 + H3 kartlar */}
@@ -109,7 +121,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* KURUMSAL ETKİNLİKLER – H2 içerir (bileşen) */}
+      {/* KURUMSAL ETKİNLİKLER – H2 içerir (lazy) */}
       <CorporateEvents />
 
       {/* SSS – H2 + details */}
