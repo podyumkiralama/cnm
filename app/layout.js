@@ -5,7 +5,20 @@ import Footer from "../components/Footer";
 import { Inter } from "next/font/google";
 import Script from "next/script";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+const inter = Inter({
+  subsets: ["latin"],
+  preload: false,               // 🔧 font preload kapalı (kritik yol kısalır)
+  display: "optional",          // 🔧 FOIT yerine sistem fontu anında
+  fallback: [
+    "system-ui",
+    "-apple-system",
+    "Segoe UI",
+    "Roboto",
+    "Arial",
+    "sans-serif",
+  ],
+  adjustFontFallback: true,
+});
 
 export const metadata = {
   metadataBase: new URL("https://sahneva.com"),
@@ -35,7 +48,6 @@ export const metadata = {
     images: ["/img/og.jpg"],
     creator: "@sahneva",
   },
-  // Google Search Console doğrulaması
   verification: {
     google: "H9p1RO-W1U3JDTjp0mM32blFkYABaTHNFnxVKKFfo08",
   },
@@ -47,15 +59,27 @@ export default function RootLayout({ children }) {
   return (
     <html lang="tr">
       <head>
+        {/* ✅ Preconnect: GA alanları (ilk isteği hızlandırır) */}
+        <link
+          rel="preconnect"
+          href="https://www.googletagmanager.com"
+          crossOrigin=""
+        />
+        <link
+          rel="preconnect"
+          href="https://www.google-analytics.com"
+          crossOrigin=""
+        />
+
         {/* Google Analytics (GA4) */}
         <Script
           id="ga4-src"
-          strategy="afterInteractive"
+          strategy="lazyOnload" // ⬅ kritik yolu etkilemesin
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
         />
         <Script
           id="ga4-init"
-          strategy="afterInteractive"
+          strategy="lazyOnload" // ⬅ kritik yolu etkilemesin
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -64,14 +88,13 @@ export default function RootLayout({ children }) {
               // İlk yüklemede sayfa görüntüleme
               gtag('config', '${GA_ID}', { page_path: location.pathname + location.search });
 
-              // App Router'da gezinmeleri yakala (pushState/replaceState + popstate)
+              // App Router gezinmelerini yakala
               (function(history) {
                 const send = () => {
                   if (!window.gtag) return;
                   const url = location.pathname + location.search;
                   gtag('config', '${GA_ID}', { page_path: url });
                 };
-
                 const wrap = (type) => {
                   const orig = history[type];
                   return function() {
@@ -80,7 +103,6 @@ export default function RootLayout({ children }) {
                     return ret;
                   };
                 };
-
                 history.pushState = wrap('pushState');
                 history.replaceState = wrap('replaceState');
                 window.addEventListener('popstate', send);
