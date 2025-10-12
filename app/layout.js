@@ -7,16 +7,9 @@ import Script from "next/script";
 
 const inter = Inter({
   subsets: ["latin"],
-  preload: false,               // 🔧 font preload kapalı (kritik yol kısalır)
-  display: "optional",          // 🔧 FOIT yerine sistem fontu anında
-  fallback: [
-    "system-ui",
-    "-apple-system",
-    "Segoe UI",
-    "Roboto",
-    "Arial",
-    "sans-serif",
-  ],
+  preload: false,          // Kritik yolu kısalt
+  display: "optional",     // FOIT yok, sistem fontu hızlı
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"],
   adjustFontFallback: true,
 });
 
@@ -48,9 +41,7 @@ export const metadata = {
     images: ["/img/og.jpg"],
     creator: "@sahneva",
   },
-  verification: {
-    google: "H9p1RO-W1U3JDTjp0mM32blFkYABaTHNFnxVKKFfo08",
-  },
+  verification: { google: "H9p1RO-W1U3JDTjp0mM32blFkYABaTHNFnxVKKFfo08" },
 };
 
 export default function RootLayout({ children }) {
@@ -59,59 +50,17 @@ export default function RootLayout({ children }) {
   return (
     <html lang="tr">
       <head>
-        {/* ✅ Preconnect: GA alanları (ilk isteği hızlandırır) */}
-        <link
-          rel="preconnect"
-          href="https://www.googletagmanager.com"
-          crossOrigin=""
-        />
-        <link
-          rel="preconnect"
-          href="https://www.google-analytics.com"
-          crossOrigin=""
-        />
+        {/* DNS-Prefetch (en düşük maliyetli hız kazanımı) */}
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+        <link rel="dns-prefetch" href="https://stats.g.doubleclick.net" />
 
-        {/* Google Analytics (GA4) */}
-        <Script
-          id="ga4-src"
-          strategy="lazyOnload" // ⬅ kritik yolu etkilemesin
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        />
-        <Script
-          id="ga4-init"
-          strategy="lazyOnload" // ⬅ kritik yolu etkilemesin
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              // İlk yüklemede sayfa görüntüleme
-              gtag('config', '${GA_ID}', { page_path: location.pathname + location.search });
+        {/* Preconnect (TLS + TCP peşin) */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://www.google-analytics.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://stats.g.doubleclick.net" crossOrigin="anonymous" />
 
-              // App Router gezinmelerini yakala
-              (function(history) {
-                const send = () => {
-                  if (!window.gtag) return;
-                  const url = location.pathname + location.search;
-                  gtag('config', '${GA_ID}', { page_path: url });
-                };
-                const wrap = (type) => {
-                  const orig = history[type];
-                  return function() {
-                    const ret = orig.apply(this, arguments);
-                    try { send(); } catch (e) {}
-                    return ret;
-                  };
-                };
-                history.pushState = wrap('pushState');
-                history.replaceState = wrap('replaceState');
-                window.addEventListener('popstate', send);
-              })(window.history);
-            `,
-          }}
-        />
-
-        {/* Trusted Types policy — TT açıkken innerHTML vb. hatalarını engeller */}
+        {/* Trusted Types policy — GA dahil tüm inline scriptlerden önce olmalı */}
         <Script id="tt-policy" strategy="beforeInteractive">{`
           (function () {
             if (!window.trustedTypes) return;
@@ -133,6 +82,44 @@ export default function RootLayout({ children }) {
             } catch (e) {}
           })();
         `}</Script>
+
+        {/* Google Analytics (kritik yolu etkilemesin diye lazy) */}
+        <Script
+          id="ga4-src"
+          strategy="lazyOnload"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+        />
+        <Script
+          id="ga4-init"
+          strategy="lazyOnload"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${GA_ID}', { page_path: location.pathname + location.search });
+
+              (function(history) {
+                const send = () => {
+                  if (!window.gtag) return;
+                  const url = location.pathname + location.search;
+                  gtag('config', '${GA_ID}', { page_path: url });
+                };
+                const wrap = (type) => {
+                  const orig = history[type];
+                  return function() {
+                    const ret = orig.apply(this, arguments);
+                    try { send(); } catch (e) {}
+                    return ret;
+                  };
+                };
+                history.pushState = wrap('pushState');
+                history.replaceState = wrap('replaceState');
+                window.addEventListener('popstate', send);
+              })(window.history);
+            `,
+          }}
+        />
       </head>
 
       <body className={`${inter.className} scroll-smooth`}>
@@ -152,15 +139,13 @@ export default function RootLayout({ children }) {
               name: "Sahneva",
               url: "https://sahneva.com",
               logo: "https://sahneva.com/img/logo.png",
-              contactPoint: [
-                {
-                  "@type": "ContactPoint",
-                  telephone: "+90 545 304 8671",
-                  contactType: "customer service",
-                  areaServed: "TR",
-                  availableLanguage: ["Turkish"],
-                },
-              ],
+              contactPoint: [{
+                "@type": "ContactPoint",
+                telephone: "+90 545 304 8671",
+                contactType: "customer service",
+                areaServed: "TR",
+                availableLanguage: ["Turkish"],
+              }],
               sameAs: [
                 "https://www.instagram.com/sahneva",
                 "https://www.youtube.com/@sahneva",
@@ -208,8 +193,7 @@ export default function RootLayout({ children }) {
                   name: "Podyum kurulumu ne kadar sürer?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text:
-                      "Podyum kurulumu, ölçülere ve zemin koşullarına göre değişmekle birlikte genellikle 1–3 saat arasında tamamlanır. Teknik ekibimiz güvenli ve hızlı montaj yapar.",
+                    text: "Podyum kurulumu, ölçülere ve zemin koşullarına göre değişmekle birlikte genellikle 1–3 saat arasında tamamlanır. Teknik ekibimiz güvenli ve hızlı montaj yapar.",
                   },
                 },
                 {
@@ -217,8 +201,7 @@ export default function RootLayout({ children }) {
                   name: "LED ekranlar dış mekanda kullanılabilir mi?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text:
-                      "Evet, IP65 korumalı LED ekranlarımız yağmur ve güneş ışığına karşı dayanıklıdır. Açık hava konserleri, mitingler ve festivaller için güvenle kullanılabilir.",
+                    text: "Evet, IP65 korumalı LED ekranlarımız yağmur ve güneş ışığına karşı dayanıklıdır. Açık hava konserleri, mitingler ve festivaller için güvenle kullanılabilir.",
                   },
                 },
                 {
@@ -226,8 +209,7 @@ export default function RootLayout({ children }) {
                   name: "Ses ve ışık sistemlerinde teknik ekip sağlıyor musunuz?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text:
-                      "Evet, profesyonel ses ve ışık sistemleri kiralama hizmetimizde her zaman teknik ekip desteği sunuyoruz. Kurulum, canlı yönetim ve etkinlik boyunca anlık destek dahildir.",
+                    text: "Evet, profesyonel ses ve ışık sistemleri kiralama hizmetimizde her zaman teknik ekip desteği sunuyoruz. Kurulum, canlı yönetim ve etkinlik boyunca anlık destek dahildir.",
                   },
                 },
                 {
@@ -235,8 +217,7 @@ export default function RootLayout({ children }) {
                   name: "Çadır kiralamada kurulum ve söküm hizmeti dahil mi?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text:
-                      "Evet, çadır kiralama hizmetimizde kurulum ve söküm hizmeti fiyata dahildir. Ayrıca zemin kaplama, güvenlik önlemleri ve yan aksesuarlar da talebe göre eklenebilir.",
+                    text: "Evet, çadır kiralama hizmetimizde kurulum ve söküm hizmeti fiyata dahildir. Ayrıca zemin kaplama, güvenlik önlemleri ve yan aksesuarlar da talebe göre eklenebilir.",
                   },
                 },
               ],
