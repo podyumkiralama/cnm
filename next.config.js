@@ -1,9 +1,13 @@
 // next.config.mjs
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+
+const baseConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  output: "standalone",
+
+  // Cloudflare Pages + next-on-pages ile sorun çıkarmasın diye "standalone" şart değil.
+  // Sunucuya deploy etmiyorsak kaldırmak daha güvenli.
+  // output: "standalone",
 
   images: {
     deviceSizes: [320, 360, 375, 414, 480, 640, 750, 828, 1080, 1200, 1920],
@@ -13,12 +17,21 @@ const nextConfig = {
   },
 
   compiler: {
+    // Prod’da gereksiz console’ları at; error/warn kalsın
     removeConsole:
       process.env.NODE_ENV === "production" ? { exclude: ["error", "warn"] } : false,
+
+    // Ağır paketleri parça parça içeri al
+    modularizeImports: {
+      lodash: { transform: "lodash/{{member}}" },
+      "date-fns": { transform: "date-fns/{{member}}" },
+      "lucide-react": { transform: "lucide-react/dist/esm/icons/{{member}}" }
+    },
   },
 
   experimental: {
-    optimizePackageImports: ["lucide-react"],
+    // Next 15 optimizePackageImports: ek paketlerde de tree-shake et
+    optimizePackageImports: ["lucide-react", "date-fns", "lodash"],
   },
 
   async headers() {
@@ -54,7 +67,6 @@ const nextConfig = {
     ];
 
     return [
-      // /iletisim: COOP/COEP gevşek; Maps + Formspree için gerekli
       {
         source: "/iletisim",
         headers: [
@@ -64,8 +76,6 @@ const nextConfig = {
           { key: "Content-Security-Policy",      value: cspCommon },
         ],
       },
-
-      // genel sayfalar (Next statikleri/robotlar/sitemap hariç)
       {
         source: "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)",
         headers: securityHeaders,
@@ -74,4 +84,10 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+// ANALYZE=true npm run build ile bundle grafiğini aç
+const withBundleAnalyzer =
+  process.env.ANALYZE === "true"
+    ? (await import("@next/bundle-analyzer")).default({ enabled: true })
+    : (cfg) => cfg;
+
+export default withBundleAnalyzer(baseConfig);
