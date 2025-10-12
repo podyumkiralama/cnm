@@ -1,4 +1,4 @@
-// postcss.config.cjs
+// postcss.config.cjs (root)
 module.exports = {
   plugins: {
     tailwindcss: {},
