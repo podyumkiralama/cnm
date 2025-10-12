@@ -4,7 +4,6 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { Inter } from "next/font/google";
 import Script from "next/script";
-import AnalyticsTracker from "../components/AnalyticsTracker";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
@@ -36,6 +35,7 @@ export const metadata = {
     images: ["/img/og.jpg"],
     creator: "@sahneva",
   },
+  // Google Search Console doğrulaması
   verification: {
     google: "H9p1RO-W1U3JDTjp0mM32blFkYABaTHNFnxVKKFfo08",
   },
@@ -47,22 +47,49 @@ export default function RootLayout({ children }) {
   return (
     <html lang="tr">
       <head>
-        {/* GA4 — ağ ve main thread etkisini azaltmak için lazyOnload */}
+        {/* Google Analytics (GA4) */}
         <Script
           id="ga4-src"
-          strategy="lazyOnload"
+          strategy="afterInteractive"
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
         />
-        <Script id="ga4-init" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_ID}', { page_path: location.pathname + location.search });
-          `}
-        </Script>
+        <Script
+          id="ga4-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              // İlk yüklemede sayfa görüntüleme
+              gtag('config', '${GA_ID}', { page_path: location.pathname + location.search });
 
-        {/* Trusted Types policy */}
+              // App Router'da gezinmeleri yakala (pushState/replaceState + popstate)
+              (function(history) {
+                const send = () => {
+                  if (!window.gtag) return;
+                  const url = location.pathname + location.search;
+                  gtag('config', '${GA_ID}', { page_path: url });
+                };
+
+                const wrap = (type) => {
+                  const orig = history[type];
+                  return function() {
+                    const ret = orig.apply(this, arguments);
+                    try { send(); } catch (e) {}
+                    return ret;
+                  };
+                };
+
+                history.pushState = wrap('pushState');
+                history.replaceState = wrap('replaceState');
+                window.addEventListener('popstate', send);
+              })(window.history);
+            `,
+          }}
+        />
+
+        {/* Trusted Types policy — TT açıkken innerHTML vb. hatalarını engeller */}
         <Script id="tt-policy" strategy="beforeInteractive">{`
           (function () {
             if (!window.trustedTypes) return;
@@ -84,8 +111,14 @@ export default function RootLayout({ children }) {
             } catch (e) {}
           })();
         `}</Script>
+      </head>
 
-        {/* JSON-LD verilerini head içinde tutmak güvenli ve düzenli */}
+      <body className={`${inter.className} scroll-smooth`}>
+        <Navbar />
+        <main className="pt-16 md:pt-20">{children}</main>
+        <Footer />
+
+        {/* Organization JSON-LD */}
         <Script
           id="ld-org"
           type="application/ld+json"
@@ -113,6 +146,8 @@ export default function RootLayout({ children }) {
             }),
           }}
         />
+
+        {/* LocalBusiness JSON-LD */}
         <Script
           id="ld-local"
           type="application/ld+json"
@@ -135,6 +170,8 @@ export default function RootLayout({ children }) {
             }),
           }}
         />
+
+        {/* FAQPage JSON-LD */}
         <Script
           id="ld-faq"
           type="application/ld+json"
@@ -184,14 +221,6 @@ export default function RootLayout({ children }) {
             }),
           }}
         />
-      </head>
-
-      <body className={`${inter.className} scroll-smooth`}>
-        <Navbar />
-        <main className="pt-16 md:pt-20">{children}</main>
-        <Footer />
-        {/* GA sayfa-geçişleri için hafif client tracker */}
-        <AnalyticsTracker gaId={GA_ID} />
       </body>
     </html>
   );
