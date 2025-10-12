@@ -20,8 +20,8 @@ export default function HomePage() {
   return (
     <main>
       {/* HERO — LCP odaklı */}
-      <div className="relative isolate min-h-[70vh]">
-        <Image
+        <div className="relative isolate min-h-[70vh] overflow-x-clip">
+         <Image
           src="/img/hero-bg.webp"
           alt="Sahneva etkinlik prodüksiyon sahnesi: ses ve ışık ekipmanlarıyla kurulu sahne"
           fill
