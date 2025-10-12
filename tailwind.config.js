@@ -1,17 +1,21 @@
-/** @type {import('tailwindcss').Config} */
+// tailwind.config.cjs
 module.exports = {
-  content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}"],
+  content: [
+    "./app/**/*.{js,jsx,ts,tsx,mdx}",
+    "./components/**/*.{js,jsx,ts,tsx,mdx}",
+  ],
   theme: {
     extend: {
-      colors: {
-        primary: "#815be0",
-        accent: "#2a9c10",
-        neutral: "#0f172a",
-        bg: "#fcfcfc",
-        muted: "#f1f5f9"
+      fontFamily: {
+        // body’de inter.className + sistem fallback kullanıyoruz
+        sans: ["system-ui","-apple-system","Segoe UI","Roboto","Arial","sans-serif"],
       },
-      borderRadius: { '2xl': '1rem' }
+      colors: {
+        primary: "#6366f1",
+        accent: "#10b981",
+        neutral: "#0f1115",
+      },
     },
   },
   plugins: [],
-}
+};
