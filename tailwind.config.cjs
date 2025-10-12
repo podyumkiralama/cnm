@@ -1,4 +1,4 @@
-// tailwind.config.cjs
+// tailwind.config.cjs (root)
 module.exports = {
   content: [
     "./app/**/*.{js,jsx,ts,tsx,mdx}",
@@ -7,8 +7,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        // body’de inter.className + sistem fallback kullanıyoruz
-        sans: ["system-ui","-apple-system","Segoe UI","Roboto","Arial","sans-serif"],
+        sans: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"],
       },
       colors: {
         primary: "#6366f1",
