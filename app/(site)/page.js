@@ -1,27 +1,15 @@
 // app/(site)/page.js
 import Image from "next/image";
-import dynamic from "next/dynamic";
-
-// ⚡ Ağır bileşenleri ihtiyaç anında yükle (main thread ve JS boyutu düşer)
-const ServicesTabs = dynamic(() => import("../../components/ServicesTabs"), {
-  ssr: false,
-  loading: () => null,
-});
-const ProjectsGallery = dynamic(
-  () => import("../../components/ProjectsGallery"),
-  { ssr: false, loading: () => null }
-);
-const CorporateEvents = dynamic(
-  () => import("../../components/CorporateEvents"),
-  { ssr: false, loading: () => null }
-);
+import ServicesTabs from "../../components/ServicesTabs";
+import ProjectsGallery from "../../components/ProjectsGallery";
+import CorporateEvents from "../../components/CorporateEvents";
 
 export default function HomePage() {
   return (
     <main>
-      {/* HERO — LCP odaklı */}
-        <div className="relative isolate min-h-[70vh] overflow-x-clip">
-         <Image
+      {/* HERO */}
+      <div className="full-bleed relative">
+        <Image
           src="/img/hero-bg.webp"
           alt="Sahneva etkinlik prodüksiyon sahnesi: ses ve ışık ekipmanlarıyla kurulu sahne"
           fill
@@ -84,17 +72,17 @@ export default function HomePage() {
               Organizasyonunuz için Ücretsiz Danışmanlık
             </h2>
             <p className="text-white/90 max-w-3xl mx-auto">
-              Etkinliğiniz için en doğru sahne, podyum, ses-ışık ve ekran
-              çözümlerini ücretsiz danışmanlık hizmetimizle öğrenin.
+              Etkinliğiniz için en doğru sahne, podyum, ses-ışık ve ekran çözümlerini
+              ücretsiz danışmanlık hizmetimizle öğrenin.
             </p>
           </div>
         </div>
       </div>
 
-      {/* HİZMETLER – H2 içerir (lazy) */}
+      {/* HİZMETLER – H2 içerir (bileşen) */}
       <ServicesTabs />
 
-      {/* GALERİ – H2 içerir (lazy) */}
+      {/* GALERİ – H2 içerir (bileşen) */}
       <ProjectsGallery />
 
       {/* NEDEN BİZ – H2 + H3 kartlar */}
@@ -121,7 +109,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* KURUMSAL ETKİNLİKLER – H2 içerir (lazy) */}
+      {/* KURUMSAL ETKİNLİKLER – H2 içerir (bileşen) */}
       <CorporateEvents />
 
       {/* SSS – H2 + details */}
