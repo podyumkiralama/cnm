@@ -57,9 +57,10 @@ export default function RootLayout({ children }) {
           .font-extrabold{font-weight:800}
         `}</style>
 
-        {/* Preconnect – GA (gerektiğinde) */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="" />
-        <link rel="preconnect" href="https://www.google-analytics.com" crossOrigin="" />
+        {/* Preconnect – sadece gtag.js için gerekli */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
+        {/* analytics endpoint’i için dns-prefetch; gereksiz preconnect uyarısını önler */}
+        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
 
         {/* GA4 – kritik yol dışında yüklensin */}
         <Script id="ga4-src" strategy="lazyOnload" src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
