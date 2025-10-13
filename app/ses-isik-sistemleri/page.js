@@ -6,9 +6,7 @@ export const metadata = {
   title: "Ses ve Işık Sistemleri Kiralama | Profesyonel Sahne Çözümleri - Sahneva",
   description:
     "Konser, düğün, festival ve kurumsal etkinliklerde profesyonel ses ve ışık sistemleri kiralama. Truss, spot, line array, robot ışık, mikser, sis makineleri ve teknik destek hizmetleriyle Türkiye genelinde kurulum yapıyoruz.",
-  alternates: {
-    canonical: "https://sahneva.com/ses-isik-sistemleri",
-  },
+  alternates: { canonical: "https://sahneva.com/ses-isik-sistemleri" },
 };
 
 export default function SesIsikSistemleriPage() {
@@ -22,9 +20,9 @@ export default function SesIsikSistemleriPage() {
           fill
           priority
           className="object-cover object-center opacity-60"
-          sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"  {/* ✅ burada artık başında / yok */}
-        /> {/* ✅ etiket burada self-close ile biter */}
-
+          sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
+        />
+        {/* hero metinleri */}
         <div className="relative z-10 text-center px-4">
           <h1 className="text-3xl sm:text-5xl font-bold mb-3">
             Ses ve Işık Sistemleri Kiralama
@@ -47,10 +45,7 @@ export default function SesIsikSistemleriPage() {
         </ul>
 
         <div className="mt-8">
-          <Link
-            href="/iletisim"
-            className="inline-block rounded-xl px-5 py-3 bg-black text-white hover:opacity-90"
-          >
+          <Link href="/iletisim" className="inline-block rounded-xl px-5 py-3 bg-black text-white hover:opacity-90">
             Teklif Al
           </Link>
         </div>
